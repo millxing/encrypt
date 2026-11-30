@@ -16,7 +16,7 @@
   // Hidden message. At random times, one column spells it from top to bottom.
   var MESSAGE = 'WE ARE SO FUCKED';
   var MESSAGE_GAP_S = [8, 20];   // shortest and longest wait between messages, in seconds
-  var MESSAGE_HOLD = 50;         // steps the full message stays bright before it fades (50 = 3 seconds)
+  var MESSAGE_HOLD = 17;         // steps the full message stays bright before it fades (17 = 1 second)
   var MESSAGE_COLOUR = '#eafff0';
   var FONT = (CELL - 2) + 'px ui-monospace, Menlo, Consolas, monospace';
 
