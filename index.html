@@ -17,9 +17,7 @@ a {text-underline-offset:.18em}
 </head>
 <body><main>
 <h1>Cryptography briefing</h1>
-<p>Plain-English reporting on encryption, quantum computing, and the evidence behind claims of a breakthrough.</p>
-<h2>Start here</h2>
-<p><a href="encryption-primer.html">Encryption before and after quantum computers</a></p>
+<p>Could AI uncover a weakness in the encryption that banks, hospitals, and other essential services rely on? Each briefing weighs what the latest evidence changes, how soon it could matter, and what remains uncertain.</p>
 <h2>Daily updates</h2>
 <ul>
 {% assign files = site.static_files | sort: 'name' | reverse %}
@@ -31,4 +29,6 @@ a {text-underline-offset:.18em}
   {% endif %}
 {% endfor %}
 </ul>
+<h2>Background</h2>
+<p><a href="encryption-primer.html">Encryption before and after quantum computers</a></p>
 </main></body></html>
