@@ -13,6 +13,13 @@
   var GLYPHS = 'ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
   var STORE_KEY = 'matrix-rain-paused';
 
+  // Hidden message. At random times, one column spells it from top to bottom.
+  var MESSAGE = 'WE ARE SO FUCKED';
+  var MESSAGE_GAP_S = [8, 20];   // shortest and longest wait between messages, in seconds
+  var MESSAGE_HOLD = 50;         // steps the full message stays bright before it fades (50 = 3 seconds)
+  var MESSAGE_COLOUR = '#eafff0';
+  var FONT = (CELL - 2) + 'px ui-monospace, Menlo, Consolas, monospace';
+
   var canvas = document.createElement('canvas');
   canvas.id = 'matrix-rain';
   canvas.setAttribute('aria-hidden', 'true');
@@ -23,9 +30,72 @@
   var width = 0, height = 0, rows = 0;
   var drops = [];   // current row of each column's leading glyph
   var heads = [];   // the glyph last drawn at the head of each column
+  var message = null;   // the active message: {col, start}, or null
+  var messageWait = 0;  // steps until the next message starts
 
   function randomGlyph() {
     return GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
+  }
+
+  function scheduleMessage() {
+    var seconds = MESSAGE_GAP_S[0] + Math.random() * (MESSAGE_GAP_S[1] - MESSAGE_GAP_S[0]);
+    messageWait = Math.round(seconds * 1000 / STEP_MS);
+  }
+
+  // Start the message in a column that is between drops. Prefer a column that
+  // the reading panel does not cover, so the message is easy to see.
+  function startMessage() {
+    if (rows < MESSAGE.length + 2) return;
+    var panel = document.querySelector('main');
+    var box = panel ? panel.getBoundingClientRect() : null;
+    var clear = [], idle = [];
+    for (var i = 0; i < drops.length; i++) {
+      if (drops[i] <= rows) continue;
+      idle.push(i);
+      if (!box || (i + 1) * CELL <= box.left || i * CELL >= box.right) clear.push(i);
+    }
+    var pool = clear.length ? clear : idle;
+    if (!pool.length) return;  // no free column now; try again on the next step
+    var col = pool[Math.floor(Math.random() * pool.length)];
+    message = {
+      col: col,
+      start: 1 + Math.floor(Math.random() * (rows - MESSAGE.length - 1))
+    };
+    drops[col] = 0;
+    heads[col] = '';
+  }
+
+  // Keep the letters that the drop has passed bright, then let them fade.
+  function stepMessage() {
+    if (!message) {
+      if (--messageWait <= 0) startMessage();
+      return;
+    }
+    var passed = drops[message.col] - 1 - message.start;
+    if (passed > MESSAGE.length + MESSAGE_HOLD) {
+      message = null;
+      scheduleMessage();
+      return;
+    }
+    var x = message.col * CELL;
+    ctx.font = 'bold ' + FONT;
+    for (var k = 0; k < Math.min(passed, MESSAGE.length); k++) {
+      var y = (message.start + k) * CELL;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x, y, CELL, CELL);
+      ctx.fillStyle = MESSAGE_COLOUR;
+      ctx.fillText(MESSAGE.charAt(k), x + CELL / 2, y);
+    }
+    ctx.font = FONT;
+  }
+
+  // The glyph for a cell: a message letter if the message owns that cell.
+  function glyphAt(col, row) {
+    if (message && message.col === col) {
+      var k = row - message.start;
+      if (k >= 0 && k < MESSAGE.length) return MESSAGE.charAt(k);
+    }
+    return randomGlyph();
   }
 
   // One step: fade the full canvas a little, then move each column down one row.
@@ -43,16 +113,18 @@
         ctx.fillText(heads[i], x + CELL / 2, (row - 1) * CELL);
       }
       if (row >= 0) {
-        heads[i] = randomGlyph();
+        heads[i] = glyphAt(i, row);
         ctx.fillStyle = HEAD;
         ctx.fillText(heads[i], x + CELL / 2, row * CELL);
       }
       drops[i] = row + 1;
-      if (row > rows && Math.random() > 0.975) {
+      var busy = message && message.col === i;
+      if (row > rows && !busy && Math.random() > 0.975) {
         drops[i] = 0;
         heads[i] = '';
       }
     }
+    stepMessage();
   }
 
   // Size the canvas to its CSS box and start the rain again.
@@ -63,7 +135,7 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = (CELL - 2) + 'px ui-monospace, Menlo, Consolas, monospace';
+    ctx.font = FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillStyle = '#000';
@@ -73,12 +145,15 @@
     var cols = Math.ceil(width / CELL);
     drops = [];
     heads = [];
+    message = null;
+    messageWait = Infinity;  // no message while the rain runs ahead
     for (var i = 0; i < cols; i++) {
       drops.push(-Math.floor(Math.random() * rows));
       heads.push('');
     }
     // Run the rain ahead so the page does not start with an empty background.
     for (var n = 0; n < rows * 2; n++) step();
+    scheduleMessage();
   }
 
   // Animation loop.
