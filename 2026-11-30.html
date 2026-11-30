@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptography briefing · November 30, 2026</title>
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+</style>
+</head>
+<body><main><article>
+<header><time datetime="2026-11-30">November 30, 2026</time><h1>Cryptography briefing</h1></header>
+<h2>A possible shortcut in post-quantum cryptography</h2>
+<p>Scott Aaronson reports that Anthropic has found a new way for a future quantum computer to solve certain structured lattice problems. One common standard, ML-KEM, relies on the difficulty of such a problem to help two devices agree on a secret key.</p>
+<p><strong>What remains open.</strong> Aaronson says the calculation appears impractical even with a powerful quantum computer. At the time of this briefing, we could verify his account. We had yet to see the paper or a demonstration that anyone could read messages protected by a current system. The figure to look for in the paper is the cost of the calculation at the key sizes people actually use.</p>
+<p><a href="https://scottaaronson.blog/?p=10379">Aaronson’s November 25 post</a> · <a href="https://scottaaronson.blog/?p=10405">November 30 follow-up</a> · <a href="https://doi.org/10.6028/NIST.FIPS.203">NIST’s ML-KEM standard</a></p>
+<h2>Two public results on RSA</h2>
+<p><strong>Google’s factoring papers.</strong> Multiply two large primes and you get one large number. RSA relies on how hard it is to work backward and recover the primes. Google’s November 25 papers give mathematical guarantees about how the work grows as the number gets larger. Neither reports factoring a 2,048-bit RSA key. <a href="https://raw.githubusercontent.com/google-research/google-research/master/cogentic_research_papers/README.md">Google Research’s paper list</a></p>
+<p><strong>Steve Weis’s RSA-896 demonstration.</strong> Weis published the two factors of an 896-bit challenge number. Claude helped him adapt an existing method for graphics processors. Many processors worked at once, fitting about 30 processor-years of work into ten days. Weis says the result does not affect deployed 2,048-bit RSA keys. <a href="https://saweis.net/posts/rsa-896.html">Weis’s report and published factors</a></p>
+<h2>Rumor watch</h2>
+<p>Aaronson says he has heard claims of an immediate threat to deployed systems, but he cannot trace their origin. His November 30 account identifies a specific lattice result. The separate claim about a break of RSA-2048 remains unverified. <a href="https://scottaaronson.blog/?p=10405">Aaronson’s account</a></p>
+<h2>Who to follow on X</h2>
+<ul>
+<li><strong>Chris Peikert</strong> studies the lattice problems behind this week’s news. <a href="https://x.com/ChrisPeikert">@ChrisPeikert</a></li>
+<li><strong>Steve Weis</strong> is the firsthand source for the hardware, cost, and results of the RSA-896 calculation. <a href="https://x.com/sweis">@sweis</a></li>
+<li><strong>Matthew Green</strong> explains what cryptography research means for the software people use. <a href="https://x.com/matthew_d_green">@matthew_d_green</a></li>
+</ul>
+<p>Also worth tracking for expert assessments: the <a href="https://cirg.org/">Cryptography Incident Review Group</a>.</p>
+</article></main></body></html>

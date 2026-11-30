@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encryption before and after quantum computers</title>
+<style>
+:root {color-scheme:light dark}
+body {margin:0 auto; max-width:42rem; padding:clamp(1rem,5vw,3rem) 1.3rem; font:1.13rem/1.62 Georgia,serif}
+h1,h2,header p,time,dt {font-family:system-ui,sans-serif}
+h1 {font-size:clamp(2.1rem,6vw,3.3rem); line-height:1.08; letter-spacing:-.04em; margin:.3em 0}
+h2 {line-height:1.22; margin:1.8em 0 .4em}
+header {border-bottom:1px solid; padding-bottom:.6rem}
+time {font-size:.9rem}
+dt {font-weight:650; margin-top:1rem}
+dd {margin:.25rem 0}
+a {text-underline-offset:.18em}
+@media print {body {font-size:11pt; max-width:none} h2,dt {break-after:avoid} a {color:inherit}}
+</style>
+</head>
+<body><main><article>
+<header><time datetime="2026-11-30">November 30, 2026</time>
+<h1>Encryption before and after quantum computers</h1>
+<p>When you open your bank’s website, your browser and the bank have never met. They need to agree on a secret while someone could be listening. This is the part of an ordinary web visit at the center of the quantum debate.</p></header>
+
+<h2>What happens when you open the site?</h2>
+<p>First, your browser checks the site’s identity. The bank presents a digital certificate for its web address and proves it holds the matching private key. A <strong>digital signature</strong> lets your browser check that proof. Signatures also help your Mac check who issued a software update and whether anyone changed it.</p>
+<p>During that same introduction, called a <strong>handshake</strong>, the browser and the bank establish a shared secret. Each uses it to make temporary keys for the connection. A listener can record the entire exchange and still face a hard math problem to recover those keys.</p>
+<p>Now you can send your account details. A fast method such as <strong>AES</strong> uses a secret key to turn readable data into scrambled data and back again. This is <strong>symmetric encryption</strong>. Both ends have the key they need. Establishing the secret and using it to protect your data are separate jobs. A discovery that affects one job can leave the other intact. <a href="https://www.rfc-editor.org/rfc/rfc8446.html">How a modern secure web connection works</a></p>
+
+<h2>Where does RSA fit?</h2>
+<p>RSA is a familiar example of <strong>public-key cryptography</strong>. You can share a public key with everyone and keep a related private key to yourself. With RSA, the public key includes a number made by multiplying two secret primes. A prime is a whole number greater than one that divides evenly only by one and itself.</p>
+<p>Take 17 × 23. The product is 391. If someone gives you just 391, it takes a little work to recover 17 and 23. Now imagine a product about 617 digits long. That is the scale of RSA-2048. Computers can multiply the two primes easily. Finding them from the product is much harder. Anyone who could recover them could reconstruct the private key.</p>
+<p>Where that key is used matters. Modern web connections can use RSA to sign the handshake while using a separate method, often based on <strong>elliptic curves</strong>, to establish the shared secret. If someone later obtained the bank’s RSA signing key, they could try to impersonate the bank. That key alone would not unlock earlier sessions that used fresh, temporary keys. <a href="https://www.rfc-editor.org/rfc/rfc8446.html">Web security protocol</a> · <a href="https://signal.org/blog/pqxdh/">Signal’s public-key primer</a></p>
+
+<h2>Why prepare before the machine exists?</h2>
+<p>In 1994, Peter Shor described a method that a sufficiently powerful quantum computer could use to factor large numbers. A related method could solve the math problems behind common elliptic-curve systems. Running these methods at real key sizes would require a quantum computer that can carry out a long calculation accurately. Shor’s discovery gives no comparable shortcut for AES. <a href="https://arxiv.org/abs/quant-ph/9508027">Shor’s paper</a></p>
+<p>Imagine someone recording an encrypted medical consultation today. The listener can store the handshake along with the scrambled conversation. If a future machine can recover the original session keys from that recording, the conversation may still be worth reading decades later. A software update delivered tomorrow cannot take back a recording made today. This is the concern researchers call <strong>harvest now, decrypt later</strong>. <a href="https://signal.org/blog/pqxdh/">Why Signal began early</a></p>
+
+<h2>What does “quantum-proof” mean?</h2>
+<p><strong>Quantum-resistant</strong> is the more accurate term. Researchers choose a math problem they expect to stay hard even for a quantum computer. The protection runs on the ordinary chips in phones, laptops, and servers. Its strength depends on the problem, the size chosen, the software, and what researchers discover next.</p>
+<p>One standard, <strong>ML-KEM</strong>, lets two devices establish a shared secret. Its math uses a lattice. Think of the points on graph paper, then imagine a grid with hundreds of directions. The system publishes information about a secret with small errors mixed in. Those errors make the secret hard to recover. The design uses a repeating mathematical structure to keep keys small enough for everyday use. Researchers therefore care whether that same structure could give an attacker a shortcut. <a href="https://doi.org/10.6028/NIST.FIPS.203">The ML-KEM standard</a></p>
+
+<h2>What preparations were already under way?</h2>
+<dl>
+<dt>2016–2024 · Choose replacements in public</dt>
+<dd>The U.S. National Institute of Standards and Technology (NIST) invited teams around the world to propose methods and test each other’s work. In 2024 it published its first three final standards. ML-KEM establishes a shared secret. ML-DSA and SLH-DSA create digital signatures. A browser can gain a new way to establish a secret while its certificates still use an older signature method. <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST’s announcement</a></dd>
+<dt>2023 · Find the systems that need to change</dt>
+<dd>U.S. security agencies asked organizations to list where they use vulnerable methods, identify information that must stay private for years, and ask suppliers when upgrades would arrive. A hospital might be able to update its patient portal quickly while waiting years to replace a device that accepts only one kind of signed update. <a href="https://www.cisa.gov/sites/default/files/2023-08/Quantum-Readiness%20-%20Migration%20to%20Post-Quantum%20Cryptography_508c.pdf">The agencies’ migration guide</a></dd>
+<dt>2023–2024 · Put two methods in the same handshake</dt>
+<dd>Signal introduced a hybrid way to start a private conversation. Chrome added hybrid support for connections to compatible sites. In a hybrid exchange, both ends combine a secret from an established method with one from a newer method. A properly designed combination keeps the session key secret if either component holds. Existing protection can still help if the new math has a flaw. The new method can help if quantum computing defeats the older one. <a href="https://signal.org/blog/pqxdh/">Signal’s rollout</a> · <a href="https://support.google.com/chrome/a/answer/2657289?hl=en">Chrome’s post-quantum TLS settings</a></dd>
+<dt>2025 · Choose a backup based on different math</dt>
+<dd>NIST selected a second key-establishment method called HQC for standardization. HQC uses ideas from error-correcting codes, the math that helps recover information after some bits get damaged. It gives engineers an alternative if researchers find a weakness specific to ML-KEM’s lattice structure. Selecting a backup is one step. Software makers still have to build, test, and distribute it. <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">Why NIST chose HQC</a></dd>
+</dl>
+
+<h2>How should you read this week’s news?</h2>
+<p><strong>A public demonstration.</strong> In September 2026, Steve Weis published the two factors of an 896-bit RSA challenge number. AI helped adapt existing software to run on many graphics processors. That result is checkable. Weis says it does not threaten deployed 2,048-bit RSA keys. <a href="https://saweis.net/posts/rsa-896.html">Weis’s report</a></p>
+<p><strong>A reported research result.</strong> On November 30, Scott Aaronson described a possible quantum shortcut for certain structured lattices. If the claim holds, it matters because that structure helped make post-quantum protection practical to deploy. Aaronson also said the proposed calculation appeared impractically large, even assuming a capable quantum computer. His account describes AI helping discover a method that would require a quantum computer to run. It gives no demonstration of someone reading a bank session or a Signal conversation. <a href="https://scottaaronson.blog/?p=10405">Aaronson’s account</a></p>
+<p>When the next headline says “encryption is broken,” ask three questions. <strong>Which job is affected? What kind of computer does the method need? Has anyone shown it works at the sizes people actually use?</strong> The answers tell you whether the news changes what researchers should study, what software makers should ship, or what you need to do today.</p>
+</article></main></body></html>
