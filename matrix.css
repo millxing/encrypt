@@ -1,0 +1,51 @@
+/* Matrix theme: dark page, falling-glyph canvas behind a reading panel.
+   Load this file AFTER each page's inline <style> so these rules win. */
+
+:root {color-scheme:dark}
+html {background:#000}
+body {color:#d5e6d8}
+
+/* The canvas that matrix.js adds. It stays fixed behind the page content. */
+#matrix-rain {
+  position:fixed; top:0; left:0; z-index:-1;
+  width:100vw; height:100vh; height:100lvh;
+  pointer-events:none;
+}
+
+/* Reading panel. The negative margin keeps the text column at its old width. */
+main {
+  --pad:clamp(.75rem,2.5vw,2rem);
+  margin-inline:calc(-1 * var(--pad));
+  padding:1.25rem var(--pad) 1.5rem;
+  background:rgb(0 10 4 / .86);
+  border:1px solid rgb(0 255 102 / .22);
+  border-radius:6px;
+  box-shadow:0 0 40px rgb(0 255 102 / .08);
+}
+
+h1,h2,dt {color:#7dffa6}
+strong {color:#f0fff4}
+a {color:#5cff8f}
+a:visited {color:#4fd6a4}
+a:hover {color:#c8ffd8}
+:focus-visible {outline:2px solid #5cff8f; outline-offset:2px}
+
+/* Pause / resume control that matrix.js adds. */
+#matrix-toggle {
+  position:fixed; right:.75rem; bottom:.75rem; z-index:1;
+  padding:.3rem .6rem;
+  font:.8rem/1.2 ui-monospace,Menlo,monospace;
+  color:#5cff8f; background:#000a04;
+  border:1px solid rgb(0 255 102 / .4); border-radius:4px;
+  cursor:pointer; opacity:.7;
+}
+#matrix-toggle:hover, #matrix-toggle:focus-visible {opacity:1}
+
+@media print {
+  :root {color-scheme:light}
+  html {background:#fff}
+  body {color:#000}
+  #matrix-rain, #matrix-toggle {display:none}
+  main {margin:0; padding:0; background:none; border:0; box-shadow:none}
+  h1,h2,dt,strong,a,a:visited {color:inherit}
+}
