@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 1, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-01">December 1, 2026</time></p></hgroup></header>
+<h2>Cloudflare will keep rolling out post-quantum encryption</h2>
+<p><strong>The near-term outlook is unchanged.</strong> On Monday evening, November 30, Cloudflare said Anthropic’s new quantum method poses no practical threat to the encrypted connections it handles. The company will continue its rollout. Its assessment agrees with the Cryptography Incident Review Group’s advice that organizations keep moving to quantum-resistant encryption. <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare’s assessment</a> · <a href="https://cirg.org/statements/1/">CIRG’s November 30 statement</a></p>
+<p>Cloudflare reports that 73% of human traffic reaching its network already uses post-quantum encryption. Consider someone visiting a hospital website that uses Cloudflare. The figure measures how often visitors’ devices use quantum-resistant protection when establishing a secret key with Cloudflare. The onward connection to the hospital’s server is a separate step. The 73% figure gives no measure of coverage there. <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare’s deployment figures</a></p>
+<p><strong>What to watch.</strong> Cloudflare expects future quantum computers to threaten older methods such as RSA and elliptic-curve cryptography before they threaten today’s lattice-based standards. CIRG expects researchers to improve Anthropic’s method. The finding that would change the near-term assessment is a demonstrated reduction that brings the cost within practical reach at the settings organizations actually use. <a href="https://cirg.org/statements/1/">CIRG’s assessment</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic’s November 30 papers</a> · <a href="2026-11-30.html">Yesterday’s briefing</a></p>
+</article></main></body></html>
