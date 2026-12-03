@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 3, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-03">December 3, 2026</time></p></hgroup></header>
+<h2>U.S. urges faster upgrades as Bitcoin and Ether fall</h2>
+<p><strong>More concerning than yesterday.</strong> The U.S. government says AI companies disclosed findings that affect some cryptography already in use. On December 2, the National Security Agency urged operators of national security systems to speed up their upgrades. In a joint statement, three U.S. agencies said they see no immediate, widespread threat. Eight technology companies backed the call to move faster. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advisory</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint U.S. assessment</a> · <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Companies’ statement, December 2</a></p>
+<p>Yesterday’s briefing covered Anthropic’s published quantum attack, which the UK judged impractical. The U.S. agencies have not said which systems the new findings affect, whether an ordinary computer could exploit them, or how much computing power it would take. In response to the U.S. warning, the UK reaffirmed January 1, 2031 as its target for completing the highest-priority upgrades. <a href="2026-12-02.html">Yesterday’s briefing</a> · <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK response, December 2</a></p>
+<h2>What the selloff tells us</h2>
+<p>At 9 a.m. Eastern on December 3, Bitcoin traded at about $52,400 on Coinbase, down 12.3% from the same time Wednesday. Ether traded near $1,546, down 7.8%. Livio Weng, who runs the digital wealth manager Bitfire Group, told Reuters the warning could prompt panic selling. How much of the decline it explains is still open. <a href="https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-12-02T13:55:00Z&amp;end=2026-12-03T14:00:00Z&amp;granularity=300">Coinbase BTC prices, December 2–3</a> · <a href="https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2026-12-02T13:55:00Z&amp;end=2026-12-03T14:00:00Z&amp;granularity=300">Coinbase ETH prices, December 2–3</a> · <a href="https://new.streetinsider.com/Reuters/Crypto%2Bprices%2Bsink%2Bas%2BUS%2Btech%2Bcompanies%2Bsound%2Bquantum-security%2Balarm/27430181.html">Reuters market report, December 3</a></p>
+<p>For wallet owners, the concern is who can authorize a transfer. If someone could forge the digital signature a network accepts as proof of ownership, they could spend another person’s coins. On December 3, Yehuda Lindell, Coinbase’s head of cryptography, said he reads the warnings as describing an attack that cannot be carried out today. He urged faster upgrades. The public disclosures give no example of a forged Bitcoin or Ethereum transfer. <a href="https://x.com/LindellYehuda/status/2128466105882624504">Lindell’s assessment, December 3</a></p>
+<p>Cryptographer Filippo Valsorda offered one possible explanation. From the older methods the NSA asks operators to inventory, he suspects some widely used 256-bit elliptic curves could be weaker against ordinary computers than experts thought. These curves are mathematical tools used to protect connections and verify signatures. His essay gives no demonstration against the curve Bitcoin and Ethereum use. An independent test showing the cost of forging a signature at a deployed key size would carry more weight. <a href="https://words.filippo.io/nsa-advisory/">Valsorda’s reading of the advisory, December 2</a></p>
+<h2>Why act before anyone shows a break?</h2>
+<p>The NSA’s advice concerns national security systems. A power grid illustrates why upgrade decisions also matter elsewhere. A digital signature lets the equipment check that a software update came from its supplier. The NSA says that in some devices, changing how that check works can require replacing hardware. Operators can check new purchases now, while they still have a choice.</p>
+</article></main></body></html>
