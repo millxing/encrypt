@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 4, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-04">December 4, 2026</time></p></hgroup></header>
+<h2>Reports narrow the questions about RSA and digital signatures</h2>
+<p><strong>The outlook is mixed.</strong> The Financial Times reported on December 3, citing two people familiar with the findings, that the discoveries OpenAI and Anthropic shared with the U.S. government did not compromise RSA-2048. That is the widely used 2,048-bit version of RSA, a method used, among other things, to sign digital certificates that help prove a website’s identity. These findings are separate from Anthropic’s published paper on quantum-resistant encryption. The labs have yet to release enough detail about the new findings for other researchers to check them. <a href="https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39">Financial Times reporting</a> · <a href="https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption">Decrypt’s summary, December 3</a></p>
+<p>NBC News reported on December 3 that the research could bring forward the day when attackers can break into networks that rely on either of two mathematical curves, P-256 and Curve25519. Its unnamed source gave no date. In a December 3 update, cryptographer Bruce Schneier said a source he considers reliable described P-256 as “broken.” Schneier said he did not know the details. In cryptography, that word can mean researchers found a shortcut that still costs far too much to use. Neither account shows how much computing power an attack would need. <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">NBC News report</a> · <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Schneier’s updated account, December 3</a></p>
+<p>Separately, the New York Times reported that the National Security Agency asked the two labs to pause cryptography research and limit further work to a small team in close contact with the agency. Reporter Dustin Volz attributed that account to sources. We found no public confirmation of the request from the agency or either lab. <a href="https://www.nytimes.com/2026/12/03/business/cybersecurity-encryption-ai-nsa.html">New York Times report</a> · <a href="https://x.com/dnvolz/status/2128549602718884346">Volz’s account, December 3</a></p>
+<p><strong>What this means for a wallet.</strong> Bitcoin and ordinary Ethereum wallets authorize payments using another curve, called secp256k1. Neither report identifies that curve. Solana uses a signature method called Ed25519, which is mathematically related to Curve25519. For Solana, the question is whether the reported finding would let someone sign a payment with another person’s key. We found no public demonstration of that. The U.S. advice to accelerate upgrades still stands. <a href="https://solana.com/docs/core/transactions/transaction-structure">How Solana checks signatures</a> · <a href="2026-12-03.html">December 3 briefing</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">U.S. assessment, December 2</a></p>
+<p>At 9 a.m. Eastern on December 4, Bitcoin traded near $51,800 on Coinbase, down 1.1% from yesterday’s 9 a.m. price. Ether traded near $1,577, up 2.0%. Those prices measure the market response to all of the day’s news. They cannot tell us whether a signature can be forged. <a href="https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-12-03T13:55:00Z&amp;end=2026-12-04T14:00:00Z&amp;granularity=300">Bitcoin prices</a> · <a href="https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2026-12-03T13:55:00Z&amp;end=2026-12-04T14:00:00Z&amp;granularity=300">Ether prices</a></p>
+</article></main></body></html>
