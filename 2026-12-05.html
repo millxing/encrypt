@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 5, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-05">December 5, 2026</time></p></hgroup></header>
+<h2>Chrome clarifies which websites face a March certificate deadline</h2>
+<p><strong>The concern about website impersonation has grown.</strong> Yesterday’s briefing covered reports of a weakness in P-256, the math behind some widely used digital signatures. On December 4, Chrome’s team clarified its response. Starting March 15, 2027, Chrome plans to show a full-page warning if any authority in the public chain that vouches for a website uses a P-256 signing key. A website’s own P-256 key alone does not trigger the warning. <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/CncDkKI6ivc">Chrome team’s December 4 clarification</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google’s December 3 announcement</a> · <a href="2026-12-04.html">Yesterday’s briefing</a></p>
+<p>Consider a bank login. If someone could forge an authority’s signature, they could make a certificate for an impostor site look genuine. A customer whose connection was redirected could then trust the wrong site. We found no public demonstration of that attack using the reported weakness. A bank that relies on an affected authority can work with its provider to replace its certificate before March 15 so customers can still reach its genuine site without a warning.</p>
+<p>Mozilla says it understands researchers made progress against at least one widely used system using ordinary computers. It says the details were not shared with its team. For planning purposes, Mozilla assumes a well-funded government might be able to target that system. It has yet to set a Firefox deadline for public certificates. <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla’s assessment, December 3</a></p>
+<p><strong>What protection exists today?</strong> Cloudflare says 73% of human connections to its network already use post-quantum protection to establish a shared secret. Those public web connections still use older signatures to prove the site’s identity. Cloudflare and Chrome tested a new way to verify that identity earlier this year, using Merkle Tree Certificates. Cloudflare aims to issue its first such certificates in early 2027 and has moved its target for upgrading all its products and internal systems from 2029 to 2027. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare’s timetable and pilot, December 3</a></p>
+<p>The U.S. National Institute of Standards and Technology remains confident in its post-quantum standards after assessing results reported by Anthropic. It says it will soon publish a faster timetable for retiring older methods. On December 4, U.S. Eastern time, OpenAI’s Mark Chen also denied a rumor that the lab had proved ordinary computers could efficiently solve every decision problem a quantum computer can efficiently solve. His statement leaves the narrower question about P-256 open. A checkable estimate of the time and computing power needed to forge a signature would help settle it. <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement, December 3</a> · <a href="https://x.com/markchen90/status/2129032404861907422">Chen’s statement, December 4</a></p>
+</article></main></body></html>
