@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 6, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-06">December 6, 2026</time></p></hgroup></header>
+<h2>OpenAI and Anthropic confirm they found weaknesses in internet cryptography</h2>
+<p><strong>The evidence for a weakness is stronger. The cost of an attack is still unknown.</strong> On December 5, OpenAI and Anthropic said their researchers separately found weaknesses in the mathematics behind some internet security systems while testing unreleased AI models. Both labs say they reported what they found to the U.S. government and that its December 2 announcement referred to these discoveries. Until now, readers had the government’s account and reports from unnamed sources. <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">The labs’ joint statement, December 5</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">U.S. assessment, December 2</a></p>
+<p>The labs say the weaknesses pose no immediate threat to the public and do not affect the U.S. post-quantum standards. They also say the findings are separate from Anthropic’s November papers on lattice mathematics. Both companies have moved their target for upgrading their own systems from several years away to the first half of 2027. They aim to finish work on critical systems earlier. That is a target for installing defenses. It gives no date when an attack might work.</p>
+<p><strong>What remains open?</strong> Yesterday’s briefing covered Chrome’s plan to stop trusting websites whose chain of trust includes a certificate authority with a P-256 key. The labs say they have restricted access to the findings and are withholding their methods. Their statement names no affected method or key size. Bitcoin uses a different curve, secp256k1, to verify payments. They give no example of a forged website certificate or wallet payment. The missing evidence is a result others can check that identifies the affected method and estimates the work needed to defeat it at the key size people use. <a href="2026-12-05.html">December 5 briefing</a></p>
+<h2>What Binance customers might see</h2>
+<p>Binance says it plans to move funds in batches between its offline wallets, using new addresses whose public keys have never appeared on the blockchain. As a result, customers may see large transfers between Binance addresses. Binance says customers need take no action. It warns that anyone asking customers to send funds or share a wallet recovery phrase for this move is running a scam. This precaution limits the public information available about those keys. Changing the signatures Bitcoin accepts would require a separate network upgrade. <a href="https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a">Binance’s custody plan, December 5</a></p>
+<p>At 9 a.m. Eastern on Saturday, Bitcoin traded near $42,200 on Coinbase, down from about $51,800 at the same time Friday. By 9 a.m. Sunday it had recovered to about $46,000. The prices show the scale of the swing. They cannot tell us how much the cryptography news contributed. <a href="https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-12-05T13:55:00Z&amp;end=2026-12-06T14:00:00Z&amp;granularity=300">Coinbase prices, December 5–6</a> · <a href="2026-12-04.html">Friday’s price check</a></p>
+</article></main></body></html>
