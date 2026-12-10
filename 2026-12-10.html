@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 10, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-10">December 10, 2026</time></p></hgroup></header>
+<h2>A quantum estimate cuts the time to recover one kind of signing key</h2>
+<p><strong>A defense that relies on keeping a public key visible for only a few minutes looks less reliable in the long run. The immediate risk is unchanged.</strong> In a December 8 preprint, researchers estimated that a future quantum computer working alone would need about five minutes after seeing a public key to recover its secret signing key. A group of machines working together could bring that time down to about 21 seconds. The estimate applies to secp256k1, the 256-bit curve used by Bitcoin and Ethereum. The researchers did not demonstrate a forged signature or test a bank’s systems. <a href="https://arxiv.org/abs/2612.13694">Khattar and colleagues, December 8</a></p>
+<p>The clock starts after the machines have been prepared and the public key becomes visible. The authors assume access to many fast, error-corrected quantum computers and give no date for when anyone could build them. This matters for the precaution we covered on December 7: some wallets hide the public key until their owner sends a payment. If the estimate holds, that brief exposure could matter. An independent check of the hardware and timing assumptions would strengthen the evidence. <a href="2026-12-07.html">December 7 briefing</a></p>
+<h2>European bank supervisors are checking preparations</h2>
+<p>On December 9, European Central Bank supervisor Frank Elderson said the ECB had begun talking with banks to understand how prepared they are. He cited early signs that advanced AI could help attack cryptographic standards and said a practical breakthrough had yet to be demonstrated. For banks, the immediate task is to know which systems depend on each method and how to replace it while customers can still use their accounts. <a href="https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261209~e64049f200.en.html">Elderson’s speech, December 9</a> · <a href="2026-12-09.html">December 9 briefing on bank preparations</a></p>
+<p>Oracle’s December 9 update points to one protection customers can already use. Since January, its 26ai database has supported connections that combine a conventional key exchange with ML-KEM, a NIST post-quantum standard. When both ends use the combination, someone who records the traffic would have to defeat both methods to recover the connection key. Oracle describes what its product supports. How many banks have enabled it remains an open question. <a href="https://blogs.oracle.com/database/hybrid-pqc">Oracle’s release announcement, January 26</a> · <a href="https://blogs.oracle.com/security/post-quantum-cryptography-at-oracle-accelerating-our-path-together">Oracle’s migration update, December 9</a></p>
+</article></main></body></html>
