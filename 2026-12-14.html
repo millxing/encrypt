@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 14, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-14">December 14, 2026</time></p></hgroup></header>
+<h2>A memory fault exposed secret keys in a lab</h2>
+<p>Researchers report recovering secret keys from two kinds of quantum-resistant software on an ordinary desktop computer. <strong>The immediate risk to people banking online looks unchanged.</strong> The researchers needed vulnerable memory and the ability to run software on the computer handling the keys. They showed no way to recover keys just by watching an encrypted connection.</p>
+<p><a href="2026-12-13.html">Sunday’s research</a> asked whether a quantum computer could solve the underlying math faster. This study took a different approach. Activity in one part of a memory chip can change a bit stored nearby, a problem called Rowhammer. Earlier studies showed that such faults could expose keys. Qian Du and colleagues traced a risk in both designs to a calculation they share. <a href="https://ieeexplore.ieee.org/abstract/document/11023404">Earlier study, 2025</a> · <a href="https://eprint.iacr.org/2026/3328">Du and colleagues, December 13 preprint</a></p>
+<p>The team tested sample software for Kyber-1024, which helps two computers agree on a secret, and Dilithium2, which signs data. The signature test involved more than 428,000 signatures. The team tested only one hardware setup. For banks, the question is how well their own equipment protects keys against memory errors. The study reports no compromise of a bank and required neither AI nor a quantum computer.</p>
+<h2>A trial on a British fiber line</h2>
+<p>Kyber and Dilithium are the basis for two U.S. standards, ML-KEM and ML-DSA. British telecom operator BT said today that it used Ciena equipment and ML-KEM to set up encryption on a 510-kilometer fiber route between Manchester and Croydon. The aim is to keep traffic recorded today private even if someone later gets a powerful quantum computer. The trial covers one route. The lab study above did not test BT’s equipment. <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST, August 13, 2024</a> · <a href="https://newsroom.bt.com/bt-strengthens-cyber-resilience-by-delivering-the-uks-first-intercity-quantum-safe-connectivity-with-ciena">BT, December 14</a></p>
+<h2>Could supermarket cards help you connect securely to a bank?</h2>
+<p>Three researchers revisited a 1976 idea from Whitfield Diffie and Martin Hellman. What if two strangers could still communicate securely once they shared a secret, but the usual way to agree on one online failed?</p>
+<p>In their proposal, you buy sealed cards from several independent providers and scan the code inside each one. Each provider sends one piece of a secret to a participating bank. You and the bank can combine the pieces. The basic design depends on at least one provider keeping its piece private.</p>
+<p>The researchers built a small prototype. The paper leaves out how you would verify that you’re talking to your bank. The authors say existing methods based on shared secrets can handle that check. <a href="https://eprint.iacr.org/2026/3336">Ball, Mazor and Silbak, December 13 preprint</a></p>
+<h2>When did companies learn about the AI findings?</h2>
+<p>Axios reports that U.S. government involvement delayed industry briefings on OpenAI’s and Anthropic’s discoveries by about six weeks. That account comes from one unnamed person familiar with the discussions. The labs have withheld their exact timelines. The report raises a question about how much time defenders had to prepare and adds no technical evidence of a break. <a href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic">Axios, December 14</a> · <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Labs’ joint statement, December 5</a></p>
+<h2>Unemployment claims, health coverage and a cloud outage</h2>
+<p><strong>Unemployment claims.</strong> The Social Security Administration told the Associated Press on Saturday that it temporarily cut data connections to state unemployment systems to protect its records. Former Labor Department official Michele Evermore said this could make it harder to verify new claims. She expected less impact on continuing payments. <a href="https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks">Associated Press, December 12</a></p>
+<p><strong>Health insurance.</strong> Illinois and Pennsylvania reopened enrollment. Both say their systems lost December 10 applications and changes. If you applied, enrolled or made changes that day, repeat those steps. For January 1 coverage, the deadline is <a href="https://agency.pennie.com/pennie-system-has-been-restored-following-a-cyber-security-incident-deadline-to-enroll-for-1-1-coverage-has-been-extended-to-12-22/">December 22 in Pennsylvania</a> and <a href="https://getcovered.illinois.gov/">December 31 in Illinois</a>. Pennsylvania says its ongoing investigation has found no sign so far that the incident affected customer data. <a href="https://www.nevadahealthlink.com/">Nevada</a> still showed an outage notice on December 14 and lists December 31 as its deadline.</p>
+<p><strong>Cloud services.</strong> A separate Microsoft Azure storage outage disrupted some online services for about 11 hours on Sunday. Microsoft said its initial investigation found no evidence of a cyberattack. It is still investigating the cause. <a href="https://azure.status.microsoft/en-us/status/history/">Microsoft, December 13 incident</a></p>
+<p>None of these service reports identifies a failure of encryption.</p>
+</article></main></body></html>
