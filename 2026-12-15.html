@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 15, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-15">December 15, 2026</time></p></hgroup></header>
+<h2>Machine learning cuts the time to solve a cryptography puzzle</h2>
+<p>Researchers used machine learning to speed up a mathematical search related to digital signatures. <strong>The immediate risk to online banking looks unchanged.</strong> Unlike <a href="2026-12-14.html">yesterday’s memory experiment</a>, this study tested the math itself. The team solved small test problems on a conventional server. It did not forge a signature or recover a customer’s key.</p>
+<p>Imagine a grid of dots stretching in many directions. Finding two dots close together can be surprisingly hard when the grid has many dimensions. One assumption behind some digital signatures is that a related search would take too long to be practical.</p>
+<p>Soheil Zibakhsh and colleagues trained a program to decide when to cut parts of the search short. They timed the whole calculation. That mattered because the computer often spent more time reorganizing its description of the grid than searching it.</p>
+<p>Compared with the best settings the team selected for the same software, the program cut time by about <strong>22%, 12% and 6%</strong> on tests with 80, 100 and 120 dimensions. Those are dimensions, not key lengths. Other settings varied too, so we can’t tell how much of the difference came from size.</p>
+<p>The tests used simpler problems than those behind the U.S. standards for digital signatures (ML-DSA) and exchanging secrets (ML-KEM). The authors say their results do not change security estimates for either standard. A substantial time saving at the settings those standards use would warrant a closer look. <a href="https://arxiv.org/abs/2612.20304">Preprint submitted December 12</a> · <a href="https://arxiv.org/html/2612.20304v1#S5.T3">Study results, Table 3</a></p>
+<h2>New York sets a March target for utilities</h2>
+<p>New York’s Public Service Commission ordered 11 utilities, including Con Edison, to plan for post-quantum protection of their most critical systems by <strong>March 15, 2027</strong>. Where an upgrade is impractical, utilities must put other safeguards in place. They have 60 days from the order to report how they could operate controls manually where possible. <a href="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B704475A2-0000-CA33-936D-21AA2442857D%7D#page=21">December 11 order, pages 20–21</a></p>
+<p>Separately, Intel says it uses post-quantum signatures on essential built-in software for Xeon 6 servers. The signature lets the server check where the software came from. Intel did not name the signing method. <a href="https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html">Intel, December 14</a></p>
+<h2>Retirement accounts, insurance and banking</h2>
+<p><strong>Principal.</strong> After the shutdown we <a href="2026-12-12.html">covered Saturday</a>, Principal says all customers could see balances again on December 14. Retirement customers can make transactions online and in the app. Some requests still face delays. Principal is investigating whether the incident affected personal information. <a href="https://www.principal.com/letter-from-our-ceo">CEO’s letter</a> · <a href="https://www.principal.com/service-update">Service update, December 15</a></p>
+<p><strong>MetLife.</strong> The insurer confirmed today that a November 18 incident exposed data in its U.S. employee benefits portals. It took some systems offline for less than a day and says it knows of no attempted misuse. <a href="https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm">MetLife filing, December 15</a></p>
+<p><strong>Athene.</strong> The insurer detected unauthorized activity on December 9 and took some systems offline. It believes an intruder likely accessed personal information about many people. Payments continued largely as usual, and Athene found no evidence that customers lost money. Its CEO credited AI tools with helping detect the incident. The filing does not say the intruder used AI. <a href="https://www.sec.gov/Archives/edgar/data/1527469/000152746926000095/ahl-20261214.htm">Athene filing, December 14</a></p>
+<p><strong>Huntington.</strong> The bank says it is investigating social engineering, an attempt to trick someone into helping an intruder. It reported no disruption or impact on customer accounts. The <a href="https://www.news5cleveland.com/news/local-news/investigations/news-5-exclusive-email-to-huntington-executives-claims-tier-1-data-breach-bank-says-it-is-investigating">December 10 claim of more than a terabyte of stolen data</a> remains unverified. <a href="https://ir.huntington.com/news-presentations/press-releases/detail/1037/huntington-issues-statement-regarding-recent-cybersecurity-reports">Huntington, December 13</a></p>
+<p>None of these four companies reported that anyone broke encryption or forged a digital signature.</p>
+<h2>Nevada health insurance enrollment is back online</h2>
+<p>Like <a href="2026-12-14.html">Illinois and Pennsylvania</a>, Nevada says its system lost December 10 changes. If you enrolled or updated your Nevada coverage that day, repeat those steps. <a href="https://www.nevadahealthlink.com/">Nevada Health Link, checked December 15</a></p>
+</article></main></body></html>
