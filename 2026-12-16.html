@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 16, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-16">December 16, 2026</time></p></hgroup></header>
+<h2>AI-assisted research finds a possible shortcut in the math behind digital signatures</h2>
+<p>Kaiyi Zhang of Tsinghua University reports a way to solve a problem behind digital signatures with a conventional computer. The work is largely AI-generated and awaits expert review. <strong>The long-term outlook is more concerning. The immediate risk to online banking looks unchanged.</strong></p>
+<p>When you visit a bank’s website, your browser checks digital signatures to help confirm the site’s identity. Anyone can see the public key used to check a signature. If someone could work backward from that key to the bank’s secret key, they could forge signatures your browser would trust.</p>
+<p><a href="2026-12-15.html">Yesterday’s study</a> timed a search on small examples of a different problem. Zhang studied how quickly the work grows as elliptic-curve keys get larger. Earlier papers by <a href="https://eprint.iacr.org/2026/3020">Liu and colleagues, revised December 3</a>, and <a href="https://eprint.iacr.org/2026/3187">Akshima and colleagues, posted December 9</a>, relied on a mathematical result from OpenAI. Zhang’s new proof takes a different route. It puts a tighter limit on the work needed for very large keys, even in the hardest cases.</p>
+<h2>What did the independent check establish?</h2>
+<p>Zhang credits OpenAI’s Codex with helping design the methods and write the proofs. Engineer Jacob Sussman reports that, with AI assistance, he rebuilt the first proof from its source files. Three separate programs accepted it. That means the reasoning follows from the assumptions as written in computer code. Experts still need to check whether that code captures the intended mathematical problem.</p>
+<p>The first proof shows that the time needed stays below a mathematical limit, but it does not specify a key number in that limit. Zhang gives a number for a second method, but only parts of that argument have passed automated checks. A shortcut that wins for enormous keys can still take longer for the keys we use today.</p>
+<p>A reader <a href="https://scottaaronson.blog/?p=10494#comment-2046830">flagged the paper on Scott Aaronson’s blog</a> on December 15. Aaronson’s post supports the <a href="2026-12-12.html">call for independent researchers to have access to advanced AI</a>. In <a href="https://scottaaronson.blog/?p=10494#comment-2046845">a reply</a>, Viktor Dukhovni says the estimate offers no speed advantage for common curves including P-256. An independently verified drop in the cost of recovering a real 256-bit key would change the outlook. The papers show no such recovery.</p>
+<p>Zhang posted both results on December 15, Eastern time. The papers are dated December 16. <a href="https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1">First proof</a> · <a href="https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1">Second method</a> · <a href="https://github.com/kzoacn/math/issues/2">Sussman’s December 15 report</a> · <a href="https://hexagonmath.org/pdf/2612.02490v1#page=31">How Zhang used AI</a></p>
+<p>Zhang also reports a faster method for a related problem in a different number system, called a binary field. That claim does not carry over to P-256. <a href="https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.3">December 15 revision</a></p>
+<h2>A Swiss bank uses a different kind of signature</h2>
+<p>Technology provider Taurus reports that it and Swissquote completed live transactions on the Arc blockchain. The account verified each approval using SLH-DSA, a U.S. standard based on mathematical fingerprints called hashes. That step avoids the elliptic-curve problem Zhang studied. The announcement covers only those transactions. <a href="https://www.taurushq.com/blog/taurus-announces-that-it-has-executed-together-with-swissquote-on-taurus-protect-digital-asset-custody-solution-the-first-ever-post-quantum-transactions/">Taurus, December 15</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">NIST standard, August 13, 2024</a></p>
+<h2>Allstate suspects AI use in attacks on its systems</h2>
+<p>Allstate says it first noticed suspicious activity on November 18. It took some systems offline, temporarily disrupting customer service and new sales. The insurer used backup procedures for claims and roadside assistance and took steps to prevent lapses in coverage and late fees.</p>
+<p>Allstate believes the attackers used AI. The investigation continues. The filing gives no details about how the attackers used AI and does not mention encryption. <a href="https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm">Allstate filing, December 15</a></p>
+<h2>Spanish banks monitor cards after a checkout breach</h2>
+<p>Spanish payment processor Redsys says it stopped an intrusion on November 30. The intrusion may have exposed card numbers, expiration dates and security codes that shoppers typed into online checkout pages. Redsys estimates about 500,000 cards were at risk. Banking sources quoted by El Confidencial gave a higher estimate of two to three million, according to El País.</p>
+<p>Banks are monitoring cards. El País reported that banks blocked attempted fraudulent payments. Redsys said it had identified no related fraud. The reports give no evidence that anyone broke encryption or used AI in the intrusion.</p>
+<p><a href="https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html">El País, December 14</a> · <a href="https://efe.com/economia/2026-12-15/banca-vigila-monitoriza-tarjetas-potencialmente-afectadas-ciberataque-a-redsys/">EFE, December 15</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/">BleepingComputer’s English summary, December 15</a></p>
+</article></main></body></html>
