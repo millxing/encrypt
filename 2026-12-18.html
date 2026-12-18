@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 18, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-18">December 18, 2026</time></p></hgroup></header>
+<h2>A new check on the math behind digital signatures</h2>
+<p><strong>Confidence in a theoretical shortcut has grown a little since <a href="2026-12-17.html">yesterday</a>. The immediate risk to online banking looks unchanged.</strong> On December 17, Kaiyi Zhang <a href="https://github.com/kzoacn/math/pull/7">added Jacob Sussman’s work</a> to the public record of Zhang’s AI-assisted research. Sussman says a computer checked the full proof of Zhang’s second result. No one had posted a review of that submission by Friday morning.</p>
+<p>Could a conventional computer work backward from a public key to find the secret key that signs messages? If it could, a thief might forge a signature that helps a browser identify a bank’s website.</p>
+<p>Zhang’s result describes how the work grows as keys get larger. At 256 bits, the size used by the widely deployed P-256 curve, <a href="https://www.kaiyizhang.com/articles/discrete-logarithms.html">Zhang’s rough estimate</a> still puts the new method far behind the best existing one. <a href="https://x.com/kaiyizhangcs/status/2133092385634779349">Zhang said on December 16</a> that the methods pose no practical threat today.</p>
+<p>Sussman used software called Lean to check the proof against Zhang’s own mathematical description of the problem. Experts still need to judge whether that description captures everything the paper claims.</p>
+<p>There’s a bigger gap in <a href="https://github.com/kzoacn/math/pull/7#issuecomment-7802002096">Sussman’s separate December 17 check</a> of <a href="https://hexagonmath.org/2612.03048v1">Eike Kiltz’s December 16 proposal</a>. The check assumes a central part of the argument is true. An independent estimate that counted all the work and still showed a large saving for P-256 would raise concern.</p>
+<h2>Two different jobs for a browser</h2>
+<p><strong>Keeping a connection private.</strong> In a <a href="https://devcenter.heroku.com/articles/post-quantum-readiness">guide updated December 17</a>, the hosting service Heroku says it automatically combines an existing method with ML-KEM, a <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST standard published in August 2024</a>, when a compatible browser connects using TLS 1.3. This helps protect traffic someone could record today and try to read years later. App owners must check connections their apps make to other services separately.</p>
+<p><strong>Checking a site’s identity.</strong> The Heroku upgrade leaves the site’s identity certificate unchanged. On December 17, <a href="https://www.digicert.com/news/digicert-opens-early-access-to-merkle-tree-certificates">DigiCert announced a trial</a> of Merkle Tree Certificates. Selected companies can use a test version of Chrome to see how well these certificates work. The aim is to limit how much extra data a browser must download as digital signatures grow larger.</p>
+<h2>Five Japanese banks suspend their apps</h2>
+<p>Banking app supplier <a href="https://www.sbineobanking.co.jp/news/20261217">SBI Neo Banking System said December 17</a> that intruders exploited a software flaw it found in October. Eight of its 13 financial clients had installed the fix. The <a href="https://news.yahoo.co.jp/articles/8630a75497642870b11df08e923c2231d3a58f2f">five affected banks suspended their apps</a>, CNET Japan reported December 18.</p>
+<p>Intruders took names, account numbers and some payment recipient details. SBI says they also used stolen access tokens, the digital passes an app uses after login, to gain further access. SBI had found no evidence that the intruders moved money out of customer accounts.</p>
+<p><a href="https://www.miyagin.co.jp/cms-hjeg2ccyg8jy/wp-content/uploads/2026/12/20261217.pdf">Miyazaki Bank said December 17</a> that it disabled the exposed tokens. It warned customers that it would never ask for a PIN, password or one-time code in response to this incident. With its app still offline on December 18, the bank <a href="https://www.miyagin.co.jp/topics/info/388704">directed customers to its website</a> for transfers and balance checks.</p>
+<h2>What the 1Password intruder could see</h2>
+<p>In its <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">December 17 report</a>, 1Password traced its November breach to a fake job interview. An intruder stole a developer’s GitHub access token and submitted code that went live without review. In the 24 minutes before the company reversed the change, the intruder copied records for some customers on its U.S. systems.</p>
+<p>Those records included names, email addresses and values used to check logins. 1Password says the intruder took no encrypted password vaults and the stolen records alone cannot unlock them. For customers who sign in with a password, unlocking a vault also requires a secret key generated on their device. The company said CrowdStrike’s independent review was still underway. <a href="https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/">BleepingComputer, December 18</a></p>
+<h2>Principal resumes delayed disability payments</h2>
+<p>In a <a href="https://www.principal.com/service-update">December 18 update</a>, Principal Financial said it was paying disability claims that the <a href="2026-12-15.html">earlier shutdown</a> had interrupted. It is still investigating which personal data may have been affected.</p>
+<p><a href="https://www.kcci.com/article/principal-says-ai-cyberattack-caused-outage-affecting-millions/74736076">KCCI reported December 17</a> that Principal told CNBC it saw signs of AI use in the attack. The report gives no details to verify that claim. None of these three incidents provides public evidence that anyone broke encryption or forged a digital signature.</p>
+</article></main></body></html>
