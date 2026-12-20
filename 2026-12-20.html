@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 20, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-20">December 20, 2026</time></p></hgroup></header>
+<h2>Independent checks of an AI claim about elliptic curves</h2>
+<p><strong>The immediate outlook for encryption and digital signatures is unchanged since <a href="2026-12-19.html">yesterday</a>.</strong> OpenAI has published a proposed proof about elliptic curves. Banks use elliptic curves for digital signatures, but the new work addresses a different question. It shows no way to forge a signature on P-256, a widely used 256-bit curve.</p>
+<p>On the evening of December 19 in New York, <a href="https://github.com/openai/math/pull/10">OpenAI released four papers</a> produced by <a href="https://github.com/openai/math#readme">an internal AI model</a>. One claims to settle the part of the <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Birch and Swinnerton-Dyer conjecture</a> known as the rank problem.</p>
+<p>Consider the points on a curve whose coordinates can be written as fractions. Are there finitely many such points or infinitely many? Knowing the rank answers that question. A rank of zero means there are only finitely many. Any higher rank means there are infinitely many. OpenAI says a more detailed formula in the full conjecture remains unresolved in general.</p>
+<p>On December 20, <a href="https://math.mit.edu/~drew/openai-bsd/">MIT mathematician Andrew Sutherland</a> reported that all 48 computer checks passed across six mathematical statements. Working with Claude Code, he checked that the formal proofs established the statements as written. That leaves the broader task of reviewing the papers. What would change the banking outlook is evidence that someone could recover a secret signing key from a public key at a practical cost.</p>
+<h2>Police report unauthorized transfers in India</h2>
+<p>Pune police say about 925 million rupees left Bank of Maharashtra accounts in 1,113 unauthorized transfers between December 14 and 17. About 880 million rupees came from a state rural roads program. Investigators suspect tampering with one-time passwords and the system that requires a second person to approve a payment. <a href="https://www.orissapost.com/bcci-cm-road-scheme-accounts-targeted-in-rs-92-crore-bank-fraud/">Press Trust of India, December 20, via OrissaPOST</a></p>
+<p>Police put the amount taken from India’s cricket board at 35 million rupees. <a href="https://www.bcci.tv/news/article/bcci-statement-on-bank-of-maharashtra-cyber-attack">The board said December 20</a> that the bank reversed the entire debit of 39.2 million rupees. The figures differ. The board says it suffered no financial loss. The reports leave two questions open. Did the bank recover the money from the recipients? Did it also reimburse the roads program?</p>
+<p>In a <a href="https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/f3d0dcea-3afc-47e8-ba0f-4c74c6c3cb78.pdf">December 19 filing</a>, the bank confirmed a cyber incident. Its preliminary assessment found no reason to expect a major impact on operations or its ability to keep services running. It gave no loss figure.</p>
+<h2>A payment outage reaches schools</h2>
+<p>According to <a href="https://knowhow.pushcoin.com/2026/12/17/pushcoin-service-disruption-december-17-2026/">school payment provider PushCoin’s timeline</a>, its processor, Forte, reported a disruption on December 16. On December 18, Forte’s parent company, CSG, said it took systems offline after what it suspected was an AI-assisted attack. It provided no details to verify the role of AI.</p>
+<p>On December 19, <a href="https://www.csgi.com/csg-service-update">CSG said it was working with the FBI</a>. Its update did not say whether anyone had accessed customer data. PushCoin said electronic payments remained unavailable to families, although its other services were working.</p>
+<p><a href="https://sedonaone.knowledgeowl.com/help/forte-payment-processing-disruption-faq">AlarmBiller warned businesses on December 19</a> that retrying a payment marked “unknown” could charge a customer twice.</p>
+<p>Neither the reports from India nor the statements about the payment outage provide evidence that anyone broke encryption.</p>
+<h2>What caused last Sunday’s Azure outage?</h2>
+<p>Microsoft traced the <a href="2026-12-14.html">December 13 storage outage</a> to a software defect triggered by its own security scan. The disruption affected services including Azure Key Vault, which stores encryption keys. Microsoft found no evidence of unauthorized access.</p>
+<p>Microsoft says future scans will start on a smaller scale. It expects to finish deploying a permanent fix by April 2027. <a href="https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8">Microsoft’s preliminary report</a> · <a href="https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/">SecurityWeek, December 18</a></p>
+</article></main></body></html>
