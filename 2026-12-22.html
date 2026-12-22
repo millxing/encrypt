@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 22, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-22">December 22, 2026</time></p></hgroup></header>
+<h2>How public tests missed errors in signature software</h2>
+<p><strong>The near-term risk of forged digital signatures looks unchanged since <a href="2026-12-21.html">Monday</a>.</strong> A study of ML-DSA, a signature standard designed to resist quantum computers, gives banks a reason to look more closely at how suppliers test their software.</p>
+<p>Imagine showing a bank clerk a passport that’s both expired and in the wrong name. If the clerk turns you away, you still don’t know whether anyone checked the expiration date.</p>
+<p>Yuxiang Ji of Sunway College found the same problem in public tests for software that verifies digital signatures. Ji deliberately introduced errors into the software. For three required checks, the published tests missed faults that a separate collection of tests, Project Wycheproof, caught.</p>
+<p>Ji examined public examples and a demonstration service from the U.S. National Institute of Standards and Technology (NIST). Only laboratories can use the production service. The study identifies no faulty certified product and demonstrates no forgery. The risk would rise if independent tests showed that one of these errors let someone authorize a payment without the signer’s approval.</p>
+<p>One question banks can ask suppliers is whether they tested each reason for rejecting a signature separately.</p>
+<p>The <a href="https://eprint.iacr.org/2026/3388">research archive</a> received the paper December 15. The December 22 revision clarifies which appendices the full paper includes. <a href="https://opencryptology.org/2026/3388.pdf">December 21 version, pages 3–4</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST standard, August 13, 2024</a></p>
+<h2>WhatsApp begins upgrading private messages</h2>
+<p><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta said December 21</a> that connections between WhatsApp and its servers already combine conventional and post-quantum protection. It has begun adding that combination to the encryption between the sender and recipient, starting with one-to-one messages on mobile and the web.</p>
+<p>The reason to move now is that someone can record encrypted traffic today and try to read it years later. A future upgrade cannot protect a copy already taken.</p>
+<p>Meta says AI-assisted research prompted it to speed up work on both encryption and signatures. <a href="https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/">SecurityWeek’s Eduard Kovacs reported December 21</a> that Meta told the publication its end-of-2027 target covers all its systems. Meta reported no practical break of encryption.</p>
+<h2>Banking alerts and payment disruptions</h2>
+<p><strong>France.</strong> On December 21, <a href="https://www.economie.gouv.fr/files/files/directions_services/hcsf/HCSF_CP_211226.pdf">France’s High Council for Financial Stability</a> warned that advances in AI add to the cyber risks facing financial firms. It called for greater vigilance after a series of attacks. It did not attribute those attacks to AI.</p>
+<p>According to a <a href="https://www.moneyvox.fr/banque/actualites/111765/groupe-credit-agricole-linxo-victime-un-vol-de-donnees-400-000-personnes-potentiellement-concernees">December 17 AFP report carried by MoneyVox</a>, Crédit Agricole said data theft at its Linxo budgeting app potentially affected 400,000 people. The data included bank account numbers, balances and transaction histories. Linxo said passwords for linked bank accounts remained private.</p>
+<p><strong>Bangladesh.</strong> The <a href="2026-12-21.html">bank restrictions reported yesterday</a> reached mobile payments. On December 21, bKash announced a temporary pause on five services, including transfers to banks and remittances. Its spokesman told <a href="https://www.tbsnews.net/economy/banking/bkash-suspends-5-services-including-add-money-and-remittances-banks-limit-digital">The Business Standard</a> that customers could still pay bills and withdraw cash.</p>
+<p><strong>India.</strong> Pune’s police commissioner told ANI on December 21 that police had frozen about 150 million rupees in the Bank of Maharashtra investigation, up from the 90 million reported yesterday. Six people were detained for questioning. Freezing the money prevents it from moving. How much the bank will get back remains unclear. <a href="https://www.livemint.com/news/india/bank-of-maharashtra-cyber-fraud-pune-police-detain-six-freeze-15-crore-as-probe-into-90-crore-scam-intensifies-11797914100162.html">Mint, December 22</a></p>
+<h2>Ivanti suspends its cloud help desks</h2>
+<p>On December 21, <a href="https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US">Ivanti suspended its cloud service for managing IT support</a> after suspicious activity spread beyond one region. The company says attackers used AI tools to misuse ordinary service features. The investigation continues. <a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/">Sergiu Gatlan, BleepingComputer, December 22</a></p>
+<p>None of the incident reports above provides evidence that anyone broke encryption.</p>
+</article></main></body></html>
