@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 23, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-23">December 23, 2026</time></p></hgroup></header>
+<h2>Why a cryptographer is worried about the time left to upgrade</h2>
+<p><strong>The case for speeding up upgrades has strengthened since <a href="2026-12-22.html">yesterday</a>. The immediate risk to online banking looks unchanged.</strong> Cryptographer Eike Kiltz says he can now follow every step of a proof largely produced by OpenAI’s GPT Astra. What worries him is how little warning banks might get if the research advances again.</p>
+<p>When <a href="2026-12-17.html">we covered the paper on December 17</a>, most of the argument still awaited human review. In a <a href="https://casa.rub.de/en/news/casa/news/id-never-have-dreamt-i-could-learn-so-much-in-so-little-time-interview-with-eike-kiltz-on-ai-mathematics-and-the-future-of-cryptography">December 22 interview</a>, Kiltz said he was fairly confident the proof was correct, though he still lacks an intuitive explanation for why it works. That’s the author’s assessment. Independent confirmation remains important.</p>
+<p>Consider P-256, a 256-bit elliptic curve. Your browser can use it to check your bank’s identity, and the bank can use it to verify your passkey. Both depend on how hard it is to work backward from a public key to a secret signing key.</p>
+<p>In theory, Kiltz’s method gains an advantage over older methods as keys get larger. But the usual mathematical shorthand leaves out so much work that the method remains impractical for P-256 today. An independent demonstration at that size and at a realistic cost would change the near-term outlook.</p>
+<h2>Where the six-month figure comes from</h2>
+<p><a href="https://www.axios.com/2026/12/23/ai-encryption-survival-clock">Sam Sabin reported in Axios on December 23</a> that some security leaders are preparing for the possibility that they have less than six months to upgrade critical systems. That figure comes from unnamed sources describing contingency plans. Kiltz said he might reassess P-256 in weeks, but he declined to predict a date for a break.</p>
+<p>On December 22, <a href="https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf">bipartisan leaders of the House Intelligence and Financial Services committees</a> cited advances in AI and urged financial institutions to move immediately to post-quantum cryptography. They asked about obstacles to the transition. Their letter sets no deadline.</p>
+<h2>How much traffic gets the new protection?</h2>
+<p>The <a href="https://www.bankofcanada.ca/2026/12/letter-to-industry-preparing-for-threats-to-widely-used-cryptographic-methods/">Bank of Canada asked payment providers on December 17</a> to check which standards their suppliers will support and when they can test upgrades. A cloud provider’s new figures show why it’s worth asking about actual use, too.</p>
+<p><a href="https://www.f5.com/company/blog/post-quantum-by-default-how-f5-distributed-cloud-customers-are-adopting-hybrid-ml-kem">F5 reported December 22</a> that 94% of the systems that distribute traffic on its Distributed Cloud network can use a new way to agree on an encryption key. By volume, 54% of its traffic actually uses it.</p>
+<p>F5 pairs a conventional method with <a href="https://csrc.nist.gov/pubs/fips/203/final">the U.S. National Institute of Standards and Technology’s ML-KEM standard, published August 13, 2024</a>. Both ends of a connection must support the combination. Older devices can still connect using the conventional method alone. These figures cover F5’s network and say nothing about the signatures used to verify a website’s identity.</p>
+<h2>Banking disruptions and customer funds</h2>
+<p><strong>Portugal.</strong> After a cyber incident, Caixa Geral de Depósitos took its website and app offline as a precaution. <a href="https://dyn.cncs.gov.pt/pt/detalhe/art/136194/comunicado-indisponibilidade-de-servicos-digitais-na-caixa-geral-de-depositos">Portugal’s cybersecurity agency said December 21</a> that cards and ATMs still worked. The <a href="https://www.rtp.pt/noticias/mundo/reposicao-gradual-cgd-garante-que-patrimonio-de-clientes-nao-foi-afetado-por-ciberataque_n1787256">bank said December 22</a> it had found no evidence of compromised customer data.</p>
+<p>The <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/Despachos_SEAF/Documents/Despacho-SEAF-151_2026_XXV.pdf">government waived late charges</a> on tax payments due December 21 if paid by December 24.</p>
+<p><strong>Bangladesh.</strong> After <a href="2026-12-21.html">Monday’s banking restrictions</a>, Bangladesh’s technology minister reported losses of <a href="https://bdnews24.com/business/wza71q6oec">4.8 million taka at three banks</a> on December 22. On December 23, <a href="https://www.bssnews.net/news/459702">Bangladesh Bank told reporters</a> most missing money was traceable within the banking and mobile payment networks. Officials had taken steps to block it and were still verifying losses.</p>
+<h2>Two financial data breaches</h2>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm">Voya Financial disclosed December 21</a> that intruders obtained financial advisors’ personal information through two online portals. It says customer funds remained secure. <a href="https://www.mass.gov/doc/data-breach-report-2026/download#page=232">The December 22 Massachusetts breach report</a> lists 2,108 residents affected and identifies Social Security numbers among the data exposed. <a href="https://www.mass.gov/doc/2026-2321-voya/download">Voya’s notice</a> gives recipients 90 days from the letter date to enroll in two years of free credit monitoring. <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/">Sergiu Gatlan, BleepingComputer, December 23</a></p>
+<p><a href="https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf">Sompo Japan’s December 21 update</a> describes unauthorized access to a vendor’s survey system. <a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/">SecurityWeek’s Ionut Arghire reported December 23</a> that up to 27.57 million records may have been exposed. The number of people affected remains uncertain. Sompo had found no bank account or credit card information in the affected data.</p>
+<p>None of these incident reports provides evidence that anyone broke encryption.</p>
+</article></main></body></html>
