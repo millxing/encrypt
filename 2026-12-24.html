@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 24, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-24">December 24, 2026</time></p></hgroup></header>
+<h2>One small proof for 32,768 digital signatures</h2>
+<p><strong>A new experiment offers some encouragement for banks upgrading to quantum-resistant signatures.</strong> Researchers showed that a single 114-kilobyte proof could stand in for 79 megabytes of digital signatures. That could reduce how much data banks send one another. The result leaves <a href="2026-12-23.html">yesterday’s assessment</a> of the immediate risk from AI unchanged. The experiment gives us no new reason to think AI can forge a bank’s signature today.</p>
+<p>A digital signature helps a bank check who signed a payment instruction and whether anyone changed it. Some common signatures take just 64 bytes. Even the smallest version of <a href="https://csrc.nist.gov/pubs/fips/204/final">the U.S. National Institute of Standards and Technology’s ML-DSA standard, published August 13, 2024</a>, uses 2,420 bytes per signature.</p>
+<p>Alberto Centelles, Quang Dao and Justin Thaler tested that version, ML-DSA-44. <a href="https://x.com/SuccinctJT/status/2135074897324097655">Thaler previewed the work December 21</a>. Their <a href="https://opencryptology.org/2026/3543">December 22 preprint, Dovetail</a>, describes how they produced one proof that all 32,768 signatures were valid.</p>
+<p><strong>How much would a bank save?</strong> Imagine a clearinghouse sending the same batch of payment instructions to several banks. It would do extra work once to create the proof. In the <a href="https://github.com/a16z/dovetail/blob/main/README.md">team’s repeated tests on an Apple M5 Max laptop</a>, that took about 1.35 seconds. Checking the proof took 0.28 seconds, compared with 0.35 seconds to check the signatures individually. For small batches, checking each signature was faster.</p>
+<p>The savings in size apply only to the signatures. Each bank still needs the payment instructions and the signers’ public keys. If every payment used a different key and the bank needed copies of them all, those 1,312-byte keys alone would add about 43 megabytes.</p>
+<p><strong>Would the proof itself withstand a quantum computer?</strong> That remains an open question. NIST standardized the signatures. The proof is experimental, and the authors’ security analysis covers attackers using conventional computers. The software still awaits an independent audit. A trial with real payment traffic would also help banks judge the savings.</p>
+<h2>Which part of a text alert gets new protection?</h2>
+<p><a href="https://www.twilio.com/en-us/blog/insights/what-the-nsa-s-post-quantum-advisory-means--and-how-twilio-is-st">Twilio reported December 23</a> that compatible software connecting to its main programming interface or web dashboard automatically gets a new layer of protection. Twilio pairs a conventional way of agreeing on an encryption key with <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST’s ML-KEM standard, published August 13, 2024</a>.</p>
+<p>If a bank uses that connection to request a text alert, the upgrade helps protect the request against someone recording it today to read years later. The announcement makes no such promise about the text’s trip to your phone. Older software can still connect without the upgrade. Twilio aims to extend support to all its public connection points and update its developer tools to favor the new method by the end of March 2027.</p>
+<h2>A bank theft and holiday shutdowns</h2>
+<p><strong>France.</strong> How much did Crédit Mutuel Arkéa lose? <a href="https://www.aol.com/articles/french-prosecutors-put-credit-mutuel-092049000.html">Reuters reported December 20</a> that the bank’s early estimate was about €100 million. Paris prosecutors told Reuters that the €220 million figure they gave <em>Les Echos</em> was preliminary. The bank’s final loss remains unclear.</p>
+<p><a href="https://www.cm-arkea.com/arkea/banque/assurances/pa_38386/fr/informations-complementaires-suite-a-l-attaque-dont-le-credit-mutuel-arkea-a-ete-victime">Arkéa said November 4</a> that intruders reached it through a supplier’s platform and transferred money from the bank’s own account. The bank said it blocked some of the funds. Some customer transfers were delayed, but the bank said customers’ balances were unaffected. These reports provide no evidence that anyone broke encryption or used AI.</p>
+<p><strong>Australia.</strong> The <a href="https://www.asic.gov.au/about-asic/news-centre/news-items/asic-statement-temporary-changes-to-asic-online-services">Australian Securities and Investments Commission</a> suspended online company registrations, searches and filings from December 23 until January 4, 2027, to reduce the risk of a holiday attack. Market surveillance continues. It says it will neither charge late fees nor take regulatory action for filing and annual review deadlines missed because of the shutdown.</p>
+<p>On December 24, the <a href="https://www.dewr.gov.au/status">Department of Employment and Workplace Relations</a> also took some services offline as a precaution. Eligible workers whose employer went bankrupt can still email claims for unpaid wages under the Fair Entitlements Guarantee. <a href="https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/">Bill Toulas reported on the precautions in BleepingComputer on December 23</a>.</p>
+</article></main></body></html>
