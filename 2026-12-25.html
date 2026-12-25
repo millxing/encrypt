@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 25, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-25">December 25, 2026</time></p></hgroup></header>
+<h2>One server, two connections, different protection</h2>
+<p><strong>All six services in a new study could use a quantum-resistant way to agree on an encryption key. One used it only when the connecting software listed it first.</strong> That gives banks a reason to check their own connections when a supplier announces an upgrade. The immediate risk that AI could break online banking encryption looks unchanged since <a href="2026-12-24.html">yesterday’s briefing</a>.</p>
+<p>In a <a href="https://arxiv.org/abs/2612.41225">preprint submitted December 24</a>, Hussain Billah and colleagues describe testing a small website that runs quantum computing jobs and five services it uses. On December 6 they connected to each twice, reversing the order of the two options on the second try.</p>
+<p>When the researchers put the newer option first, all six chose it. It combines a conventional method with ML-KEM-768, a version of <a href="https://csrc.nist.gov/pubs/fips/203/final">the U.S. National Institute of Standards and Technology’s August 2024 standard</a>. When the researchers reversed the order, five still chose the combination. An IBM Cloud service that issues access credentials chose the conventional method alone.</p>
+<p>In all, 11 of 12 test connections used the new protection. All 12 still relied on conventional digital signatures to verify the server’s identity.</p>
+<p>In a <a href="https://arxiv.org/pdf/2612.41225">separate test</a>, the open-source version of the software the website uses to contact suppliers offered only the older method. The researchers didn’t measure the hosted version that handles live traffic.</p>
+<p><strong>What a bank can check.</strong> Yesterday we reported that Twilio offers the new protection to compatible software. A bank that uses Twilio for alerts can check which method its own software actually uses. That matters for information someone could record today and try to read years from now. The study didn’t test banks or Twilio.</p>
+<h2>What a digital signature can vouch for</h2>
+<p>The same team also tested <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST’s August 2024 digital signature standard</a> by signing a simulated job record with a temporary test key. Two programs accepted the genuine signature and rejected five altered examples. The version they used, ML-DSA-65, has a 1,952-byte public key and a 3,309-byte signature.</p>
+<p>As of December 21, the researchers had yet to see a signed record from a live hardware job. Even a valid signature would establish what the server recorded. It couldn’t tell a customer whether the computation was right.</p>
+<h2>Banking access and customer data</h2>
+<p><strong>Bangladesh.</strong> <a href="https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561">Sakhawat Prince reported in <em>The Business Standard</em> on December 25</a> that attackers stole about 540 million taka from four banks and mobile payment provider Nagad. Two banks recovered about 200 million taka. These preliminary figures cover more institutions than the <a href="2026-12-23.html">early estimate of 4.8 million taka at three banks</a> we reported Wednesday.</p>
+<p>An unnamed NRB Bank official told the paper that about 400 debits went through without triggering immediate text or email alerts. The official said the bank reimbursed affected customers.</p>
+<p><a href="https://www.tbsnews.net/economy/banking/no-full-scale-digital-banking-without-security-clearance-bangladesh-bank-1642181">Central bank spokesperson Arief Hossain Khan said December 24</a> that banks were restoring services in stages. A full nationwide restart requires clearance from the national cybersecurity agency.</p>
+<p><strong>Portugal.</strong> After <a href="2026-12-23.html">the outage we covered Wednesday</a>, <a href="https://www.diarioaveiro.pt/2026/12/24/ciberataque-a-cgd-servicos-digitais-ja-estao-disponiveis/">Caixa Geral de Depósitos announced December 24</a> that customers could again use its app and website for banking. Customers need the latest version from their usual app store. The bank said customer assets were unaffected and it had found no evidence of compromised customer data.</p>
+<p><strong>United Kingdom.</strong> <a href="https://www.fidelity.co.uk/customer-communication/">Fidelity International</a> says someone obtained names, email addresses, birth dates and postal codes for some UK investors through its email platform. Fidelity cut off the unauthorized access and says customers’ money and investments remain safe. Fidelity warns customers to be wary of unexpected calls, emails or messages asking for passwords or security codes. <a href="https://www.itpro.com/cyber-resilience/cyber-attacks/fidelity-cyber-attack-pension-provider-reveals-customer-data-stolen-in-cyber-attack">Ross Kelly, IT Pro, December 24</a></p>
+<h2>Singapore detects a months-old breach of health data</h2>
+<p><a href="https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system">NHG Health and Synapxe said December 24</a> that intruders accessed personal information on about 1.1 million people in August and September. The organizations discovered the breach December 22. The data included identification numbers and codes for chronic diseases. The organizations said the intruders did not access medical records, credit card details or banking information held in separate systems.</p>
+<p>Investigators found misuse of a session key, a temporary credential that helps software recognize a signed-in user. They suspect a weakness in a survey service. The team disabled the account and suspended surveys.</p>
+<p><a href="https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/">Lawrence Abrams reported in BleepingComputer on December 24</a> that Health Minister Ong Ye Kung said investigators had found no evidence that anyone copied the data out of the system or altered it. He suggested AI may have played a role. That remains unconfirmed. None of these incidents provides evidence that anyone broke encryption.</p>
+</article></main></body></html>
