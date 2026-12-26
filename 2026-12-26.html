@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 26, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-26">December 26, 2026</time></p></hgroup></header>
+<h2>Will a new kind of sign-in record fit in a browser cookie?</h2>
+<p><strong>For sites upgrading to quantum-resistant signatures, finding space for them may be harder than processing them quickly.</strong> A sign-in study found that one version barely fit the space browsers are expected to provide for a cookie. A larger version exceeded it. That adds a practical hurdle to <a href="2026-12-25.html">yesterday’s update on the transition</a>. The study gives no new evidence that AI can forge today’s signatures.</p>
+<p>OpenID Connect lets you sign in to one site through another. The service that checks your identity sends back a signed electronic receipt called an ID token. In a <a href="https://arxiv.org/abs/2612.40065">preprint submitted December 23</a>, Naohiro Fujie and Shigeya Suzuki tested how much bigger that receipt gets with quantum-resistant signatures.</p>
+<p>In one test, the same information took 643 bytes with a common signature method called ES256. It took 3,789 bytes with ML-DSA-44 and 4,974 bytes with ML-DSA-65. Those two versions of <a href="https://csrc.nist.gov/pubs/fips/204/final">the U.S. National Institute of Standards and Technology’s August 2024 signature standard</a> use public keys of 1,312 and 1,952 bytes, respectively. These key sizes are separate from the receipt sizes.</p>
+<p>Some sites store sign-in information in small files called cookies. An <a href="https://www.rfc-editor.org/rfc/rfc6265.html#section-6.1">April 2011 web standard</a> recommends browsers support at least 4,096 bytes per cookie, including its name and settings. Browsers may allow more. At 4,096 bytes, the smaller quantum-resistant receipt leaves just 307 bytes for those extras and any encryption. In the study, servers exchanged the receipts directly. The researchers reported no failed logins caused by cookies.</p>
+<p><strong>How long would you wait?</strong> In <a href="https://arxiv.org/pdf/2612.40065">tests on five computers</a>, upgrading both signatures and the secure connection with the smaller ML-DSA option added 1.5 to 9.3 milliseconds per sign-in compared with the ES256 setup. The sign-in software and servers shared one computer in each test, eliminating network delay.</p>
+<p>The team also <strong>modeled</strong> the time needed to establish secure connections over a mobile network. They estimated about 20 extra milliseconds per sign-in with ML-DSA-44 certificates and 148 with ML-DSA-65. The larger certificates can require another exchange of messages. Testing on real mobile networks would show how closely those estimates match customers’ experience.</p>
+<p><strong>Why upgrades take time.</strong> In <a href="https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/">a December 24 essay</a>, Johns Hopkins cryptographer Matthew Green asks how much of the job would be done if AI wrote a replacement in hours but a billion phones needed it. He worries that over the next year or two, people using AI could outpace the teams responsible for rolling out defenses. He gives no date for a break.</p>
+<h2>Card data stolen at Italy’s Nexi</h2>
+<p><a href="https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf">Nexi said December 25</a> that the theft involved card data from about <strong>42,000 transactions</strong>. Nexi said it notified the payment networks and its affected customers. The company gave no count of individual cardholders or fraudulent purchases.</p>
+<p><a href="https://www.rainews.it/articoli/2026/12/nexi-sottratti-dati-delle-carte-di-credito-e-in-alcuni-casi-anche-i-cvv-13b653bb-043e-4039-9865-3897ca0dad53.html">Rai News reported December 26</a> that Nexi detected the incident December 10 and disclosed it December 21. Some card security codes were taken. Nexi says the stolen details alone cannot authorize a purchase that requires an extra check, such as approval in a banking app. Its reassurance doesn’t cover payments that skip that step.</p>
+<h2>Banking in Belize</h2>
+<p>The <a href="https://www.centralbank.org.bz/docs/default-source/cbb_press_releases/press-release_yourmoneyissafe_24dec26.pdf">Central Bank of Belize said December 24</a> that some banks temporarily suspended online and mobile banking as a precaution after a rise in cyberattacks. Its early assessment found no impact on depositors’ funds.</p>
+<p><a href="https://www.belizebank.com/post/digital-banking-service-update">Belize Bank said December 21</a> that it had confirmed unauthorized activity targeting its digital banking service and was keeping it offline during the review. ATMs and card purchases remained available. The bank gave no reopening date. It said customers would need to set a new password when service returns and should use the bank’s portal directly, avoiding links in messages.</p>
+<p>Belize’s central bank warned that criminals are using AI. Neither the Belize nor the Nexi disclosures tie these incidents to AI or broken encryption.</p>
+</article></main></body></html>
