@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 28, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-28">December 28, 2026</time></p></hgroup></header>
+<h2>A phone and a server could share the job of signing</h2>
+<p><strong>A new prototype makes post-quantum signatures look more practical for small devices.</strong> In the abstract of a <a href="https://eprint.iacr.org/2026/3589">preprint submitted December 23 and revised December 27</a>, Li Yao and colleagues report that two computers working together took about 86 milliseconds on average to produce one signature. Their design, called Iris, shifts more of the work to the more powerful computer.</p>
+<p>Imagine your phone and your bank’s server each holding part of a secret signing key. Neither could sign a transfer alone. Stealing the phone’s share would therefore be insufficient to authorize a payment. The recipient could check a single signature to confirm that the payment instructions hadn’t changed.</p>
+<p>The team tested both local and wide-area networks. The two computers exchanged about 13 kilobytes per signature. Under <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST’s August 2024 standard</a>, the version they tested, ML-DSA-44, produces a 2,420-byte signature that anyone can check with a 1,312-byte public key. The bank example is hypothetical. We still don’t know how long a customer would wait on a busy mobile network.</p>
+<h2>Where OpenAI and Anthropic draw the line on research</h2>
+<p>We covered <a href="2026-12-09.html">Anthropic’s restrictions on December 9</a> and <a href="2026-12-12.html">researchers’ objections on December 12</a>. OpenAI has since published its own rule. Both companies restrict some mathematical work before anyone compromises a computer. They describe the boundary differently.</p>
+<p><strong>OpenAI’s <a href="https://openai.com/policies/usage-policies/">December 17 policy</a></strong> bars using its services to develop or improve attacks on cryptography widely used in real systems. The rule covers mathematical research when it directly and materially advances such an attack.</p>
+<p><strong>Anthropic’s <a href="https://www.anthropic.com/legal/aup">December 8 policy</a></strong> bars work on new or improved ways to break widely used cryptography, including older systems being phased out. A separate rule covers new or improved techniques for solving the underlying mathematical problems. That rule sets no explicit test of how directly the work advances an attack.</p>
+<p><strong>What can researchers still do?</strong> Both policies allow explanations of published work, new cryptographic designs and unrelated mathematics. Anthropic specifies that these activities must serve a permitted purpose. Anthropic <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">says engineers can still use Claude</a> to add encryption or fix software bugs. Its filters apply even to verified cybersecurity customers and may mistakenly block permitted work, including new designs and research in number theory.</p>
+<p>In a <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">December 5 joint statement</a>, the companies said each had found mathematical weaknesses while testing unreleased models. They want to prevent others from using AI to develop attacks. They said the findings posed no immediate public threat and did not affect NIST’s post-quantum standards. They withheld their methods and named no affected algorithms or key sizes.</p>
+<p>Outsiders therefore have little information to check independently. Cryptographer Paul Grubbs <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">argued December 8</a> that broad restrictions could slow efforts to compare replacements. Dan Boneh, Matthew Green and others <a href="https://cryptography-letter.ai/">asked both companies on December 11</a> for access with narrower safeguards. They worry that defenders could lose time while attackers use other models.</p>
+<p><strong>The rules change who can investigate. They give us no new evidence of a practical way to forge a bank’s signature.</strong> The advice for institutions remains urgent. On December 3, <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST urged faster upgrades</a>, starting with critical systems.</p>
+<h2>Unauthorized transfers in Singapore and China</h2>
+<p><a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page">Maybank Singapore said December 27</a> that about 1,160 customers saw unauthorized activity. Of those, 138 had money transferred out, totaling S$227,000. The bank promised reimbursement. It restricted web banking and adjusted transfer limits. Its mobile app, cards and ATMs remained available. The bank did not identify the cause.</p>
+<p>Separately, <a href="https://www.insurancejournal.com/news/international/2026/12/28/897120.htm">Bloomberg reported December 28</a> that flaws in corporate finance software in China led to losses of millions of yuan. Its sources said some banks were adding extra checks for payments to new recipients. The claim that intruders used AI comes from Caixin’s December 26 reporting, cited by Bloomberg. Neither incident provides evidence that anyone broke encryption.</p>
+<h2>What stayed online</h2>
+<p>Following <a href="2026-12-27.html">yesterday’s Bank of India report</a>, two other Indian banks described different outcomes. <a href="https://www.business-standard.com/companies/news/axis-bank-reports-cyber-incident-amid-spate-of-attacks-on-indian-lenders-126122700798_1.html">Axis Bank said December 27</a> that payments continued uninterrupted. <a href="https://bfsi.economictimes.indiatimes.com/articles/saraswat-bank-suspends-digital-banking-channels-after-cyber-incident-says-customer-accounts-unaffected/137082731">Saraswat Bank temporarily suspended online and mobile banking</a> but said customer accounts were unaffected. A common cause hasn’t been established.</p>
+<p>In the UK, Vodafone told <a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/">BleepingComputer on December 27</a> that an intrusion affected fewer than 25,000 customers. Some bank account and partial card details may have been exposed. <a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/">The Associated Press, republished by SecurityWeek December 28</a>, reported that communications services continued. Neither report describes money taken from customers.</p>
+</article></main></body></html>
