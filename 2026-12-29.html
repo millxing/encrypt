@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 29, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-29">December 29, 2026</time></p></hgroup></header>
+<h2>When should a browser refuse to open a page?</h2>
+<p><strong>An experimental browser extension built with AI assistance stopped a test interception before any page content got through.</strong> That’s encouraging for people who need to keep web traffic private for years. The trade-off is that on some networks, the page won’t open at all. The immediate outlook for online banking encryption remains unchanged since <a href="2026-12-28.html">yesterday</a>. The study offers no evidence of a practical AI attack.</p>
+<p>On <a href="2026-12-25.html">December 25</a> we saw how two connections to the same service could get different protection. A browser can agree on an encryption key using conventional methods alone if a site lacks a quantum-resistant option. That keeps the page available, but someone who saves the traffic might be able to read it later with a powerful enough quantum computer.</p>
+<p>In a <a href="https://arxiv.org/abs/2612.42945">preprint submitted December 26</a> and listed by arXiv December 29, Manuel Herrador tested a different rule. A participating site and its visitors require both conventional and post-quantum protection. The latter uses ML-KEM-768, which has a 1,184-byte public key under <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST’s August 2024 standard</a>. In one test, the software caught a computer intercepting the connection even though the browser trusted that computer’s credentials.</p>
+<p><strong>Where the time went.</strong> Herrador <a href="https://arxiv.org/html/2612.42945v1">simulated a network</a> on one computer. With a 150-millisecond round trip, the median wait for the first byte of a reply rose from 453 milliseconds with ordinary HTTPS to 909 milliseconds with the prototype. Three extra round trips accounted for about 451 of the 456 added milliseconds. Herrador estimates that the post-quantum protection, including the time to send larger messages, added just under one millisecond.</p>
+<p>Herrador also opened a demonstration site over the public internet. Visitors needed a browser extension and two helper programs. Cookies, which many sites use to keep people signed in, didn’t work. If the network blocked the required traffic, the connection stopped.</p>
+<p>Herrador says Anthropic’s Claude helped design and write the software, run the experiments and draft the paper. He reports no outside review of the design or code. Independent tests with real sign-ins would help establish whether the approach could work for banks.</p>
+<h2>Dutch benefit payments delayed</h2>
+<p><a href="https://www.bngbank.nl/nieuws/verstoring-bereikbaarheid-mijn-bng-bank">BNG Bank said December 29</a> that some of the Dutch municipalities it serves couldn’t send benefits and living allowances. <a href="https://www.iasz.nl/nieuws/storing-bij-bng-bank-heeft-gevolgen-voor-betalingen-gemeente">One local social services agency</a> said it was still looking for a way to pay residents.</p>
+<p>BNG took systems offline after a security incident. Customers had trouble signing in on December 28. At noon the next day, BNG said its payment portal would stay offline for the rest of December 29. It was still investigating whether anyone had gained unauthorized access.</p>
+<p><a href="https://www.ayvensbank.nl/hulp-en-contact/beschikbaarheid">Ayvens Bank</a> suspended online access to savings accounts after detecting increased cyber activity. It reported no sign of financial losses. <a href="https://nibc.nl/particulieren/inlogpagina">NIBC</a> had <a href="https://nos.nl/liveblog/2645724-nibc-inloggen-kan-weer-problemen-met-uitkeringen-bij-diverse-gemeenten">restored access by 2:19 p.m. local time</a>, though it still wasn’t opening new accounts. The banks haven’t established a common cause or reported a failure of encryption.</p>
+<h2>Why Citrix wants customers to replace even encrypted keys</h2>
+<p>In a <a href="https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/">December 28 notice</a>, Citrix said an intruder exploited a known software flaw on December 24 and copied customer data from its cloud service for managing devices. The data may include device location histories. Citrix is treating all credentials and keys stored for affected customers as exposed, even those it encrypted. It hasn’t said the intruder could read those encrypted values.</p>
+<p>Citrix rebuilt the service and replaced the keys it manages. It advises <strong>all organizations using its Endpoint Management cloud service</strong> to replace their own keys and access tokens, renew certificates, reset passwords and check for unfamiliar activity since December 24. It also advises warning staff about personalized phishing messages.</p>
+<p><a href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/">BleepingComputer</a> and <a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/">SecurityWeek</a> covered the same disclosure December 29.</p>
+<h2>Japan’s online applications face a longer pause</h2>
+<p>Japan’s Digital Agency suspended online applications on December 19 after detecting unauthorized access. Its <a href="https://www.digital.go.jp/en/press/20261225_01">December 25 disclosure</a> lists about 300,000 names and addresses, 9,000 national ID numbers and 11,000 bank account numbers as potentially exposed. The agency said deposit balances remained private and it had found no misuse at that point.</p>
+<p>The government portal’s holiday shutdown was planned. The <a href="https://www.digital.go.jp/press/20261228_01">agency’s December 28 update</a> said online applications and company registration would remain offline beyond the portal’s scheduled January 4 reopening. <a href="https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/">Bill Toulas reported the incident for BleepingComputer on December 28</a>.</p>
+</article></main></body></html>
