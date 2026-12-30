@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 30, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-30">December 30, 2026</time></p></hgroup></header>
+<h2>Researchers credit ChatGPT with a missing proof for quantum security</h2>
+<p><strong>Two researchers say ChatGPT found a proof they had tried and failed to complete.</strong> <a href="2026-12-29.html">Yesterday’s experiment</a> used AI to help build software for safer web connections. This time, AI helped show why two people using quantum equipment could agree on a key and keep it secret.</p>
+<p>Imagine two devices making a long series of measurements. The people using them publicly compare some results to check that the connection is safe. If the devices remember past measurements, a later announcement could give away something about an earlier result that was supposed to stay private.</p>
+<p>In a <a href="https://arxiv.org/abs/2612.45487">preprint submitted December 28</a> and listed by arXiv December 30, Martin Sandfuchs and Renato Renner describe a way to account for that memory. They group the measurements into blocks and keep just one round from each. Renner proposed the idea, and the two researchers proved a simpler version. They <a href="https://arxiv.org/html/2612.45487v1">credit ChatGPT 6.2 Astra</a> with finding the proof for the fully quantum case.</p>
+<p><strong>The trade-off is a much slower supply of secret bits.</strong> For one design, the authors retain a previously known threshold of about 68.5% detection efficiency at each end, even when the devices remember earlier rounds. That figure applies in the mathematical limit as the session grows indefinitely. The authors warn that a real session could yield no usable key at all.</p>
+<p>An independent review could check the proof. A demonstration would show how many usable bits the equipment can produce in a day. The study covers memory within one session. Reusing the devices across sessions remains a separate question.</p>
+<h2>South Korea prioritizes payment networks for upgrades</h2>
+<p>For banks, the immediate task is to upgrade encryption and digital signatures on existing computers. <a href="https://www.fsc.go.kr/no010101/88474">South Korea’s Financial Services Commission said December 28</a> that shared networks and large institutions’ online banking and card payment systems are priorities. Its plan calls for large firms to submit transition plans to the Financial Supervisory Service and report progress regularly.</p>
+<p>Some post-quantum keys and signatures take up more space. Banks need to agree on how to fit them into payment messages. The commission plans to let institutions test transactions together before switching. The plan adds urgency to preparations. It gives no new evidence that AI can forge a bank’s digital signature today.</p>
+<h2>How one Dutch city kept benefits on schedule</h2>
+<p>After <a href="2026-12-29.html">yesterday’s payment delays</a>, <a href="https://www.bngbank.nl/nieuws/verstoring-bereikbaarheid-mijn-bng-bank">BNG Bank said at noon local time December 30</a> that its online portal remained unavailable. Incoming payments still worked, but customers couldn’t enter or approve new payments there.</p>
+<p><a href="https://gemeente.emmen.nl/bankstoring-bng-bank-betalingen-gaan-door-automatische-incassos-later">The city of Emmen</a> used another account to pay benefits and living allowances on time. It expects to collect December’s automatic debits in early January. Elsewhere, <a href="https://www.iasz.nl/nieuws/storing-bij-bng-bank-heeft-gevolgen-voor-betalingen-gemeente">a local benefits agency</a> was still arranging payments at 1:45 p.m. local time.</p>
+<h2>Google reports a theft of Gemini code</h2>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm">Alphabet disclosed December 29</a> that an intruder copied code for two widely available models, Gemini 4 Hydrogen and Carbon, from a separate testing environment on December 24 and 25. <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google said</a> the incident involved an employee credential. It blocked access and found no signs of tampering or access to customer data or unreleased models. <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/">BleepingComputer reported on the filing December 29</a>.</p>
+<p>Separately, <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind said December 27</a> it had begun rolling out safeguards for Carbon and Neon. Like the <a href="2026-12-28.html">restrictions we covered Monday</a>, they reach some mathematical research that could weaken widely used cryptography. Google said a policy update would follow and that Gemini could still help engineers upgrade software. Neither announcement shows that anyone bypassed the safeguards or broke encryption.</p>
+<h2>Wyoming says attackers sought encryption keys</h2>
+<p>State officials confirmed that intruders took personal information from Wyoming’s systems. <a href="https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks">Wyoming Public Media reported December 28</a> that state technology chief Jeff Clines also described attempts to steal encryption keys. He attributed the speed and sophistication of the December 20 and 25 attacks to AI assistance. That’s his assessment. Officials haven’t confirmed that the keys were stolen or that anyone broke encryption.</p>
+<p>The <a href="https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update">state’s December 29 recovery notice</a> lists disruptions to business filings and explains how to submit time-sensitive documents while online services are unavailable.</p>
+<h2>Earlier US tax breach affected about 2.6 million people</h2>
+<p><a href="https://datcp.wi.gov/Pages/Programs_Services/DataBreaches.aspx">Wisconsin’s consumer protection agency</a> dates the ezTaxReturn incident to December 10 and public notification to December 21. It lists names, Social Security numbers, W-2 income information and other tax records among the data accessed. <a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/">SecurityWeek’s Eduard Kovacs reported December 30</a> that the cause and whether anyone copied the records remain unclear.</p>
+</article></main></body></html>
