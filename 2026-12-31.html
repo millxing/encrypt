@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · December 31, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2026-12-31">December 31, 2026</time></p></hgroup></header>
+<h2>NIST moves the P-256 cutoff up eight years</h2>
+<p><strong>Organizations following U.S. government cryptography standards have one year to stop relying on P-256 alone for new digital signatures and key exchanges.</strong> On December 30, the National Institute of Standards and Technology (NIST) moved its general cutoff for those uses from the end of 2035 to the end of 2027.</p>
+<p>The shorter timetable puts pressure on banks that depend on suppliers. A bank that needs its vendor to change how customers sign in must also leave time to test the change. The agencies reported no example of anyone using AI to forge a bank’s signature.</p>
+<p>On <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">December 2</a>, three federal agencies said recent AI advances posed no immediate, widespread threat. A <a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">December 30 statement from five agencies</a> maintained that assessment while urging faster action. It spelled out which systems need immediate protection and which should move quickly to newer methods.</p>
+<p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic said December 5</a> that they had separately found mathematical weaknesses while testing unreleased models. They withheld their methods. The new guidance gives defenders priorities, but it still leaves outsiders without the details needed to check the findings.</p>
+<h2>What changes for passkeys?</h2>
+<p>Many passkeys use P-256, a 256-bit elliptic curve. Each time you sign in, <a href="https://developers.google.com/identity/passkeys/developer-guides/server-authentication">your device creates a fresh signature</a> to answer a unique request from the website. That means even a passkey you registered years ago can produce a new signature tomorrow.</p>
+<p>The <a href="https://fidoalliance.org/why-passkeys-remain-essential-as-cryptography-evolves/">FIDO Alliance advised consumers December 14</a> to keep using passkeys and update their devices and browsers. That advice predates the new timetable. NIST’s schedule sets no universal shutdown date for passkeys. Its exception for checking old signatures won’t cover a new login, even on an existing account.</p>
+<h2>Which systems go first?</h2>
+<p>NIST’s <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">December 30 timetable</a> replaces the dates in its <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22">October roadmap</a>. NIST cites both AI discoveries and progress toward quantum computers. It remains confident in its post-quantum standards and recommends ML-KEM for agreeing on secret keys and ML-DSA or SLH-DSA for digital signatures.</p>
+<ul>
+<li><strong>Immediate action.</strong> The agencies urge organizations to replace or add protection around the older Digital Signature Algorithm (DSA), certain outdated Diffie-Hellman methods for agreeing on keys, and systems using elliptic curve pairings. NIST <a href="https://csrc.nist.gov/News/2023/nist-releases-fips-186-5-and-sp-800-186">already ruled out DSA for new signatures</a>.</li>
+<li><strong>Through December 31, 2027.</strong> NIST advises moving away from elliptic curves smaller than 384 bits, including P-256 and Ed25519, starting now. After that date, they can no longer stand alone for new protection. Organizations may still check old signatures or recompute keys for previously protected information. Some approved combinations with newer methods remain possible.</li>
+<li><strong>Starting January 1, 2029.</strong> NIST will begin phasing out other methods, including RSA and the larger P-384 and P-521 curves. It plans to end general approval for new protection with quantum-vulnerable public-key methods after 2032.</li>
+</ul>
+<p><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/">BleepingComputer on December 30</a> and <a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/">SecurityWeek on December 31</a> covered the same federal statement.</p>
+<h2>What an upgrade cost on one small computer</h2>
+<p>In a <a href="https://arxiv.org/abs/2612.47454">preprint submitted December 29</a>, Sai Siril Ganjai and Ajesh Koyatan Chathoth tested how long a Raspberry Pi 4 took to check the signature on the core of its operating system at startup. Switching from 2,048-bit RSA to ML-DSA-65, a NIST post-quantum method with a 1,952-byte public key, increased the time from 0.28 seconds to 1.93 seconds.</p>
+<p>Both <a href="https://arxiv.org/pdf/2612.47454">timings</a> included reading a certificate and checking the key’s fingerprint. The program performing those checks was itself unsigned. The experiment demonstrated protection for just one stage of startup.</p>
+<h2>Two payment updates</h2>
+<p><strong>Stripe.</strong> Its <a href="https://stripe.com/pqc">December 15 update</a> targeted today for post-quantum key exchange across compatible connections to its dashboard and payment software interface. As of 9 a.m. Eastern, the page still listed a target. Signatures and certificates are a separate, later step.</p>
+<p><strong>Dutch benefits.</strong> At noon local time December 31, <a href="https://www.bngbank.nl/nieuws/verstoring-bereikbaarheid-mijn-bng-bank">BNG Bank said</a> its online portal remained offline after a security incident. BNG and ING set up a fast way for municipalities to open temporary ING accounts. BNG’s notice gives no indication that encryption failed.</p>
+<p>The agency we <a href="2026-12-30.html">covered yesterday</a> found another solution. At <a href="https://www.iasz.nl/nieuws/storing-bij-bng-bank-heeft-gevolgen-voor-betalingen-gemeente-update">5 p.m. local time December 30</a>, it said Zaanstad was paying on behalf of Heemstede and Bloemendaal. Residents were told to expect the money by December 31, with Zaanstad listed as the sender.</p>
+</article></main></body></html>
