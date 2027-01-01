@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · January 1, 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2027-01-01">January 1, 2027</time></p></hgroup></header>
+<h2>New York asks banks to check where their suppliers use older cryptography</h2>
+<p><strong>New York’s Department of Financial Services wants banks to check their suppliers’ software as well as their own for the four types of cryptography flagged in this week’s federal warning.</strong> Its <a href="https://www.dfs.ny.gov/industry_guidance/industry_letters/il20261231-Accelerated-Migration-of-Specific-Cryptographic-Algorithms-to-Post-Quantum-Cryptography">December 31 alert</a> asks the firms it regulates to prioritize systems exposed to the internet, high-value assets and sensitive information. Firms should bring significant risks and upgrade problems to senior management and their boards.</p>
+<p>Since <a href="2026-12-31.html">yesterday’s briefing</a>, the pressure on banks to act has grown. The state set no separate deadline, and the public evidence of an immediate threat to payments is unchanged. Federal standards officials also clarified when banks can keep older methods alongside new ones.</p>
+<h2>Two jobs behind a bank transfer</h2>
+<p>When you open your bank’s website, your browser typically <a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-2">checks a digital signature</a> to help establish that it’s talking to the bank. If you sign in with a passkey, your device also creates a fresh signature to prove you hold that passkey.</p>
+<p>Separately, <strong>key exchange</strong> lets the browser and the bank agree on secret keys. Those keys keep the account number and amount private as your transfer instructions travel over the internet.</p>
+<p>Software can combine an older key exchange with ML-KEM, a standard designed to withstand future quantum computers. Both contribute to the secret. In a <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/3IPQjVAp6QY/m/abFJA-voBQAJ">December 31 reply to developers</a>, Dustin Moody of the National Institute of Standards and Technology (NIST) confirmed that the older method can remain in an approved combination after its cutoff for use alone.</p>
+<p>One example is the <a href="https://www.rfc-editor.org/rfc/rfc10042.html#section-2.3">August 2026 design for SSH</a>, a way for administrators to connect to remote computers. One version combines P-256 with ML-KEM. Moody confirmed that NIST accepts the design. <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/3IPQjVAp6QY/m/06eSEH7pBQAJ">Developer Brian Pence then asked</a> whether his company’s particular software would qualify for certification. That question remained open at publication.</p>
+<p>A bank that upgrades key exchange still has to check how its systems sign data. NIST also allows two signatures on the same data if at least one uses an approved method, such as ML-DSA. Checking a signature made before the cutoff is a separate exception. It won’t cover a fresh passkey login.</p>
+<h2>What the five agencies changed</h2>
+<p>On <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">December 2</a>, the National Security Agency, the Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director said recent AI discoveries posed no immediate, widespread threat. They urged faster upgrades.</p>
+<p>NIST and the Office of the Director of National Intelligence joined them on <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">December 30</a>. The five stood by that assessment and gave companies a priority list for sensitive systems. For comparable risks, they put the most valuable systems first. <a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">Other priorities</a> include records that must stay private for years, keys that prove identity, systems reachable over the internet and upgrades that will take a long time.</p>
+<p><strong>Three groups need immediate attention.</strong> If replacement takes time, the agencies advise isolating exposed systems or adding another layer of protection now.</p>
+<ul>
+<li><strong>DSA.</strong> The Digital Signature Algorithm is one older way to sign files. NIST’s <a href="https://csrc.nist.gov/News/2023/nist-releases-fips-186-5-and-sp-800-186">2023 standard</a> kept DSA only for checking existing signatures.</li>
+<li><strong>Outdated Diffie-Hellman settings.</strong> These include groups 22, 23 and 24 in IKE, a protocol used to set up secure network tunnels. Moody confirmed that certain other groups with keys of 2,048 bits or more remain acceptable through 2028.</li>
+<li><strong>Elliptic curve pairings.</strong> Some systems use these mathematical operations to combine signatures from many participants into one compact proof. These pairings are rare in ordinary web browsing. NIST has never standardized them.</li>
+</ul>
+<p><strong>The fourth group should move quickly.</strong> The agencies named a broad family of elliptic curves called prime-field curves, with two exceptions, P-384 and P-521. P-256 is a 256-bit curve used both to sign (ECDSA) and to agree on keys (ECDH). Ed25519 is a signature method with a <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.5">32-byte public key</a>. A software provider using Ed25519 to sign updates needs to plan how customers’ devices will recognize its replacement.</p>
+<h2>How long the exceptions last</h2>
+<p>The P-384 and P-521 exceptions apply only to the fourth category. Where a post-quantum upgrade will take time, the agencies allow an interim move to an approved alternative such as P-384. Neither curve offers post-quantum protection. NIST’s <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">December 30 timetable</a> lists the deadlines for each method.</p>
+<ul>
+<li><strong>Now through 2027.</strong> NIST advises moving away from P-256 and Ed25519 now. Starting January 1, 2028, neither can be used alone for new protection under NIST’s guidance. Size alone can mislead. Some larger curves, including K-409, have the same deadline. Organizations can still check earlier signatures and recompute keys for data already protected.</li>
+<li><strong>Starting January 1, 2029.</strong> NIST will discourage use of P-384 and P-521, as well as RSA with keys of 2,048 bits or more. Moody confirmed that Ed448 signatures follow this later schedule. NIST plans to end general approval for new protection with these methods after 2032.</li>
+</ul>
+<p>NIST’s <a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">December 30 announcement</a> put these dates into effect. They supersede earlier schedules in <a href="https://csrc.nist.gov/pubs/sp/800/131/a/r2/final">NIST’s 2019 guidance (SP 800-131A)</a> and its <a href="https://csrc.nist.gov/pubs/ir/8547/final">final October 2026 report (IR 8547)</a>. The <a href="https://csrc.nist.gov/pubs/sp/800/131/a/r3/ipd">2024 proposal to revise SP 800-131A</a> is a draft. Moody said updated versions of both documents are coming. Private banks should check which rules apply to them. The timetable sets no universal cutoff for customers’ logins.</p>
+<h2>What the evidence supports</h2>
+<p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic said December 5</a> that researchers found mathematical weaknesses while testing unreleased models. The companies said the findings posed no immediate threat to the public and left NIST’s post-quantum standards unaffected.</p>
+<p>The agencies reported no demonstration of anyone forging a bank signature or reading a customer’s transfer. A separate concern is that someone could record private communications today and read them later with a powerful enough quantum computer. The warning gives no date for such a machine.</p>
+<p>In a <a href="https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/">December 31 assessment</a>, cryptography firm Symbolic Software said the missing detail is how much protection each method has lost. The firm advises allowing time for testing so the upgrade itself doesn’t introduce errors. An independently verified forgery of a bank’s digital signature using AI would change the risk assessment.</p>
+<p>In <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/3IPQjVAp6QY/m/IPi4LCDPBQAJ">NIST’s December 31 public discussion</a>, security engineer John Mattsson argued that insisting every implementation combine old and new methods has slowed adoption. NIST permits that approach without requiring it across the board.</p>
+<h2>What to ask a payment provider</h2>
+<p><strong>Banks and suppliers</strong> should check separate test results for private connections, customer logins and signed software updates. For example, <a href="https://stripe.com/pqc">Stripe’s December 15 roadmap</a> targeted December 31 for post-quantum key exchange on compatible dashboard and payment software connections. As of 9 a.m. Eastern, that page still listed a target. Stripe targets 2031 for signatures and certificates. A bank following NIST’s timetable should ask which signatures still rely on P-256 alone and what will replace them by the end of 2027.</p>
+<p><strong>For customers,</strong> the <a href="https://fidoalliance.org/why-passkeys-remain-essential-as-cryptography-evolves/">FIDO Alliance’s December 14 advice</a> was to keep using passkeys and update devices, browsers and password managers. The federal warning asks providers to change the technology behind those logins.</p>
+<h2>Dutch bank arranges backup payments</h2>
+<p>In a <a href="https://www.bngbank.nl/nieuws/verstoring-bereikbaarheid-mijn-bng-bank">December 31 update at 3 p.m. local time</a>, BNG Bank said all customers it knew of with urgent payment problems had found alternatives. Some customers were still setting up accounts with ING. BNG took systems offline as a precaution and said its portal would remain unavailable until at least Monday, January 4. It gave no reopening date. The notice neither confirms that everyone received payment nor links the incident to broken encryption.</p>
+</article></main></body></html>
