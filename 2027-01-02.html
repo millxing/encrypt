@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Secrets · Cryptography Briefing · January 2, 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;650;700&amp;display=swap">
+<style>
+:root {color-scheme: light dark}
+body {max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.12rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2 {line-height: 1.18}
+h2 {margin-top: 2rem}
+hgroup h1 {margin-bottom: .1em}
+hgroup p {margin: 0 0 1.5rem; font-size: 1.3rem; font-weight: 600}
+time {font-variant-numeric: tabular-nums}
+a {color:light-dark(#15578d,#91caff); text-underline-offset:.15em}
+li {margin: .7rem 0}
+nav {margin-bottom:1.25rem; font-size:1rem}
+</style>
+<link rel="stylesheet" href="matrix.css">
+<script src="matrix.js" defer></script>
+</head>
+<body><main>
+<nav aria-label="Site navigation"><a href="index.html" rel="home">Back to home</a></nav>
+<article>
+<header><hgroup><h1>No More Secrets</h1><p>Cryptography Briefing · <time datetime="2027-01-02">January 2, 2027</time></p></hgroup></header>
+<h2>What a password manager’s post-quantum label covers</h2>
+<p><strong>In a test of 13 password managers, 27 of 28 server addresses accepted a connection designed to withstand future quantum computers.</strong> That’s encouraging news about providers’ readiness. The test left two questions open. Does your app use that protection? And what protects the passwords stored in your vault?</p>
+<p><a href="2027-01-01.html">Yesterday’s briefing</a> explained how older and newer methods can work together. A <a href="https://arxiv.org/abs/2612.50981">preprint by Animesh Shaw</a>, submitted December 31 and listed by arXiv on January 1, shows how widely that option was available in one sample.</p>
+<p>Shaw studied 18 products and tested connections for 13 of them. In the <a href="https://arxiv.org/html/2612.50981v1#A1.T8">December 12 test</a>, the service selected the combination at all 27 addresses where it was available, even when offered the older method alone as an alternative. The combination pairs an established method (X25519) with a U.S. post-quantum standard (ML-KEM-768) to set up secret keys.</p>
+<p>When an app uses that combination, it helps keep a recording of today’s traffic private for years to come. Shaw tested from one network on one day, without signing in or measuring which option customers’ apps used.</p>
+<p><strong>What if someone stole a copy of the provider’s stored data?</strong> Shaw separately studied that scenario, assuming a future ability to defeat older public-key methods. The review of vault storage, sharing and recovery relied on documentation and software code. Shaw reported no demonstration of anyone opening a customer’s vault.</p>
+<p>Shaw <a href="https://arxiv.org/html/2612.50981v1#Sx1">disclosed</a> founding QSafe Vault, a competing password manager still in development. AI tools helped review code, run the connection test and draft the paper. Shaw checked the claims but had yet to ask vendors to verify the assessments.</p>
+<h2>What to ask before sharing a password</h2>
+<p>Suppose you share a utility account with a family member. How does the app verify who sent the invitation? How does it deliver the key that opens the shared item? Those protections can change at different times.</p>
+<p><a href="https://bitwarden.com/blog/delivering-post-quantum-cryptography/">Bitwarden said December 7</a> that it encrypts saved items on your device with AES-256 before sending them to its servers. Starting with version 2026.11.0, new accounts received keys for ML-DSA, a post-quantum signature method that helps verify invitations. Bitwarden’s plan for 2027 includes extending those keys to all accounts and adding ML-KEM to protect key sharing.</p>
+<h2>A federal purchasing deadline</h2>
+<p>The <a href="https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf#page=11">NSA’s December 2024 guidance</a> set January 1, 2027, as the deadline for new purchases for U.S. national security systems to meet its post-quantum requirements, with exceptions. The same guidance gives agencies until the end of 2030 to phase out equipment and services that cannot support the new standards, again with exceptions.</p>
+<h2>Virginia reports a one-day delay in cash aid</h2>
+<p>In a <a href="https://www.dss.virginia.gov/security/">January 1 update at 3:50 p.m.</a>, Virginia’s Department of Social Services said a cyberattack would delay January payments under Temporary Assistance for Needy Families by one day. Most of the department’s systems were back online.</p>
+<p>The state also reported unauthorized access to SNAP food benefit card information and some residents’ personal data. It began notifying affected participants while still identifying the records involved. The department says it will never ask for a card number or PIN by phone, text or email.</p>
+<p>Virginia’s <a href="https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf#page=2">December 31 emergency order</a> dates the attacks that affected the department to December 24–25. Governor Abigail Spanberger <a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html">warned more broadly about AI-assisted attacks</a>, as <a href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/">BleepingComputer reported</a>. The state did not establish that AI or broken encryption played a role in the benefits incident.</p>
+</article></main></body></html>
